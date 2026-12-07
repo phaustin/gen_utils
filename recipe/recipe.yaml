@@ -2,7 +2,7 @@
 # builds one noarch package that installs on linux, osx and win
 context:
   name: gen_utils
-  version: "0.3.1"        # set from the git v* tag: sync_recipe_version
+  version: "0.3.2"        # set from the git v* tag: sync_recipe_version
   python_min: "3.10"
 
 package:
