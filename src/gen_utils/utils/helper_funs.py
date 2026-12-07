@@ -16,7 +16,8 @@ def match_key(text: str) -> str:
     """
     return os.path.normcase(text)
 
-def formatvar(fmtstring: str = '{:5.2f}') -> Callable[[float], str]:
+
+def formatvar(fmtstring: str = "{:5.2f}") -> Callable[[float], str]:
     """
     given a formatting string, return a closure that
     takes a single number and returns a string created
@@ -31,13 +32,14 @@ def formatvar(fmtstring: str = '{:5.2f}') -> Callable[[float], str]:
     Returns
     -------
 
-    
-    """
-    def s(the_num: float) -> str:
-        out=fmtstring.format(the_num)
-        return out
-    return s
 
+    """
+
+    def s(the_num: float) -> str:
+        out = fmtstring.format(the_num)
+        return out
+
+    return s
 
 
 def test_scalar(*args: object) -> bool:
@@ -56,13 +58,13 @@ def test_scalar(*args: object) -> bool:
     isscalar: bool
            true if every argument is type np.scalar
     """
-    isscalar=True
+    isscalar = True
     for item in args:
         isscalar = isscalar & np.isscalar(item)
     return isscalar
 
-    
-def make_tuple(in_dict: Mapping[str, Any], tupname: str = 'values') -> Any:
+
+def make_tuple(in_dict: Mapping[str, Any], tupname: str = "values") -> Any:
     """
     make a named tuple from a dictionary
 
@@ -85,6 +87,7 @@ def make_tuple(in_dict: Mapping[str, Any], tupname: str = 'values') -> Any:
     the_tup = the_tup(**in_dict)
     return the_tup
 
+
 def find_centers(x: npt.NDArray[np.float64]) -> npt.NDArray[np.float64]:
     """
     return a vector of bin centers given the bin edges
@@ -97,12 +100,13 @@ def find_centers(x: npt.NDArray[np.float64]) -> npt.NDArray[np.float64]:
 
     Returns
     =======
-    center: numpy 1-d vector 
+    center: numpy 1-d vector
        vector of centers of bins
-    
+
     """
-    center = (x[1:] + x[:-1])/2.
+    center = (x[1:] + x[:-1]) / 2.0
     return center
+
 
 def nudge(Vec: npt.NDArray[np.float64]) -> npt.NDArray[np.float64]:
     """
@@ -129,13 +133,16 @@ def nudge(Vec: npt.NDArray[np.float64]) -> npt.NDArray[np.float64]:
     """
 
     newVec = Vec.copy()
-    hit, = np.where(np.abs(np.diff(Vec)) < 1.e-8)
-    newVec[hit+1] = Vec[hit] + 1.e-3*Vec[hit]
+    (hit,) = np.where(np.abs(np.diff(Vec)) < 1.0e-8)
+    newVec[hit + 1] = Vec[hit] + 1.0e-3 * Vec[hit]
     return newVec
+
 
 def _test() -> None:
     import doctest
+
     doctest.testmod()
 
+
 if __name__ == "__main__":
-     _test()	
+    _test()

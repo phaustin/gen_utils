@@ -20,7 +20,12 @@ package:
 
 @pytest.mark.parametrize(
     "tag, version",
-    [("v0.3.1", "0.3.1"), ("v1.0", "1.0"), ("v2.0.0rc1", "2.0.0rc1"), ("v1.2.3.post1", "1.2.3.post1")],
+    [
+        ("v0.3.1", "0.3.1"),
+        ("v1.0", "1.0"),
+        ("v2.0.0rc1", "2.0.0rc1"),
+        ("v1.2.3.post1", "1.2.3.post1"),
+    ],
 )
 def test_version_from_tag(tag, version):
     assert srv.version_from_tag(tag) == version
@@ -54,7 +59,9 @@ def test_cli_with_tag(tmp_path):
     recipe.write_text(RECIPE)
     runner = CliRunner()
 
-    result = runner.invoke(srv.main, ["--recipe", str(recipe), "--tag", "v0.4.0", "--check"])
+    result = runner.invoke(
+        srv.main, ["--recipe", str(recipe), "--tag", "v0.4.0", "--check"]
+    )
     assert result.exit_code == 1
     assert recipe.read_text() == RECIPE
 
@@ -62,7 +69,9 @@ def test_cli_with_tag(tmp_path):
     assert result.exit_code == 0
     assert srv.get_recipe_version(recipe.read_text()) == "0.4.0"
 
-    result = runner.invoke(srv.main, ["--recipe", str(recipe), "--tag", "v0.4.0", "--check"])
+    result = runner.invoke(
+        srv.main, ["--recipe", str(recipe), "--tag", "v0.4.0", "--check"]
+    )
     assert result.exit_code == 0
 
 
@@ -74,10 +83,23 @@ def test_cli_uses_latest_tag(tmp_path, monkeypatch):
     (tmp_path / "recipe").mkdir()
     (tmp_path / "recipe" / "recipe.yaml").write_text(RECIPE)
     run("init", "-q")
-    run("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-q", "--allow-empty", "-m", "a")
+    run(
+        "-c",
+        "user.name=t",
+        "-c",
+        "user.email=t@example.com",
+        "commit",
+        "-q",
+        "--allow-empty",
+        "-m",
+        "a",
+    )
     run("tag", "v0.5.0")
     monkeypatch.chdir(tmp_path)
 
     result = CliRunner().invoke(srv.main, [])
     assert result.exit_code == 0, result.output
-    assert srv.get_recipe_version((tmp_path / "recipe" / "recipe.yaml").read_text()) == "0.5.0"
+    assert (
+        srv.get_recipe_version((tmp_path / "recipe" / "recipe.yaml").read_text())
+        == "0.5.0"
+    )

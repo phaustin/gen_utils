@@ -41,8 +41,9 @@ def start_sleeper(tmp_path_factory):
         shutil.copy(sleep, exe)
         if sys.platform == "darwin":
             # macOS kills copied system binaries unless they are re-signed
-            subprocess.run(["codesign", "-s", "-", "-f", str(exe)],
-                           check=True, capture_output=True)
+            subprocess.run(
+                ["codesign", "-s", "-", "-f", str(exe)], check=True, capture_output=True
+            )
         env = None
         cmd = [str(exe), "60"]
     proc = subprocess.Popen(cmd, env=env)
@@ -89,8 +90,9 @@ def test_killjobs_kills_matching_process(tmp_path_factory, capsys):
         proc.kill()
 
 
-def test_killjobs_process_vanishing_before_terminate(tmp_path_factory,
-                                                    monkeypatch, capsys):
+def test_killjobs_process_vanishing_before_terminate(
+    tmp_path_factory, monkeypatch, capsys
+):
     # a process that exits between being listed and being signalled used to
     # crash killjobs with NoSuchProcess
     proc, snip = start_sleeper(tmp_path_factory)
@@ -112,7 +114,8 @@ def test_killprocs_kills_by_command_line(capsys):
     # killprocs matches the command line, so a unique argument is enough
     token = f"kp_token_{uuid.uuid4().hex}"
     proc = subprocess.Popen(
-        [sys.executable, "-c", "import sys, time; time.sleep(60)", token])
+        [sys.executable, "-c", "import sys, time; time.sleep(60)", token]
+    )
     try:
         for _ in range(100):  # wait until the command line is visible
             try:

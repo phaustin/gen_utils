@@ -20,25 +20,27 @@ Examples:
     killjobs envs/work      # stop everything run from the "work" env
                             # (envs\\work also works on Windows)
 """
-import psutil
-from .helper_funs import make_tuple, match_key
 
 import argparse
 import textwrap
 from typing import Any
 
+import psutil
+
+from .helper_funs import make_tuple, match_key
+
 
 def on_terminate(proc: psutil.Process) -> None:
-    print("process {} terminated with exit code {}".format(
-               proc, proc.returncode))  # type: ignore[attr-defined]  # set by wait_procs
+    print(f"process {proc} terminated with exit code {proc.returncode}")  # type: ignore[attr-defined]  # set by wait_procs
+
 
 def make_parser() -> argparse.ArgumentParser:
     linebreaks = argparse.RawTextHelpFormatter
-    descrip = textwrap.dedent(globals()['__doc__'])
-    parser = argparse.ArgumentParser(formatter_class=linebreaks,
-                                     description=descrip)
-    parser.add_argument('snip', type=str,
-                        help='text to look for in the executable path')
+    descrip = textwrap.dedent(globals()["__doc__"])
+    parser = argparse.ArgumentParser(formatter_class=linebreaks, description=descrip)
+    parser.add_argument(
+        "snip", type=str, help="text to look for in the executable path"
+    )
     return parser
 
 
@@ -50,25 +52,33 @@ def main(args: list[str] | None = None) -> None:
     parser = make_parser()
     opts = parser.parse_args(args)
     keepit: dict[int, Any] = {}
-    keys = ['time', 'name', 'cmdline', 'proc']
+    keys = ["time", "name", "cmdline", "proc"]
     for proc in psutil.process_iter():
         try:
-            the_dict = dict(zip(keys, (proc.create_time(), proc.exe(),
-                                       proc.cmdline(), proc)))
+            the_dict = dict(
+                zip(keys, (proc.create_time(), proc.exe(), proc.cmdline(), proc))
+            )
             keepit[proc.pid] = make_tuple(the_dict)
-        except (psutil.ZombieProcess, psutil.AccessDenied,
-                psutil.NoSuchProcess, FileNotFoundError):
+        except (
+            psutil.ZombieProcess,
+            psutil.AccessDenied,
+            psutil.NoSuchProcess,
+            FileNotFoundError,
+        ):
             pass  # can't inspect this process; skip it
-    print('in killjobs.py, looking for {}'.format(opts.snip))
+    print(f"in killjobs.py, looking for {opts.snip}")
     #
     # don't kill this process or the emacs python parser
     #
     snip = match_key(opts.snip)
     proclist: list[Any] = []
     for the_tup in keepit.values():
-        cmd_key = match_key(' '.join(the_tup.cmdline))
-        if snip in match_key(the_tup.name) and \
-           'killjobs' not in cmd_key and 'elpy' not in cmd_key:
+        cmd_key = match_key(" ".join(the_tup.cmdline))
+        if (
+            snip in match_key(the_tup.name)
+            and "killjobs" not in cmd_key
+            and "elpy" not in cmd_key
+        ):
             proclist.append(the_tup)
 
     # a process can exit (or turn out to be off-limits) between being listed
@@ -80,9 +90,9 @@ def main(args: list[str] | None = None) -> None:
         except (psutil.NoSuchProcess, psutil.AccessDenied):
             continue
         good_procs.append(item.proc)
-        print('terminating: {}'.format(' '.join(item.cmdline)))
+        print("terminating: {}".format(" ".join(item.cmdline)))
 
-    gone, alive = psutil.wait_procs(good_procs, timeout=3, callback=on_terminate)
+    _gone, alive = psutil.wait_procs(good_procs, timeout=3, callback=on_terminate)
 
     for p in alive:
         try:
@@ -92,6 +102,4 @@ def main(args: list[str] | None = None) -> None:
 
 
 if __name__ == "__main__":
-
     main()
-    

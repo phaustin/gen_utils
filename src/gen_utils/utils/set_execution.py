@@ -42,7 +42,9 @@ def split_frontmatter(text: str) -> tuple[dict[str, Any], str]:
 
 
 def join_frontmatter(meta: Mapping[str, Any], body: str) -> str:
-    header = yaml.safe_dump(meta, sort_keys=False, default_flow_style=False, allow_unicode=True)
+    header = yaml.safe_dump(
+        meta, sort_keys=False, default_flow_style=False, allow_unicode=True
+    )
     return DELIM + header + DELIM + body
 
 
@@ -84,7 +86,7 @@ def sync_ipynb(md_path: Path, skip: bool, dry_run: bool) -> bool:
     if dry_run:
         print("    would run:", " ".join(cmd[1:]))
         return True
-    result = subprocess.run(cmd, capture_output=True, text=True)
+    result = subprocess.run(cmd, check=False, capture_output=True, text=True)
     if result.returncode != 0:
         print(f"    jupytext failed for {md_path}:\n{result.stderr}", file=sys.stderr)
         return False
@@ -133,14 +135,16 @@ def main(action: str, files: tuple[str, ...], dry_run: bool, no_sync: bool) -> N
         skip = action == "off"
         changed = set_skip(meta, skip)
         prefix = "would set" if dry_run else "set"
-        print(f"{prefix} execution {action:3} {md}" + ("" if changed else "  (unchanged)"))
+        print(
+            f"{prefix} execution {action:3} {md}" + ("" if changed else "  (unchanged)")
+        )
         if changed and not dry_run:
             md.write_text(join_frontmatter(meta, body), encoding="utf-8")
         if not no_sync:
             ipynb = md.with_suffix(".ipynb")
-            if changed or not ipynb.exists() or ipynb_skip(ipynb) != skip:
-                if not sync_ipynb(md, skip, dry_run):
-                    failures += 1
+            needs_sync = changed or not ipynb.exists() or ipynb_skip(ipynb) != skip
+            if needs_sync and not sync_ipynb(md, skip, dry_run):
+                failures += 1
 
     if failures:
         sys.exit(1)

@@ -15,12 +15,15 @@ Examples:
 """
 
 import argparse
-from netCDF4 import Dataset
 import textwrap
 
-def ncdump(nc_fid: Dataset,
-           verb: bool = True) -> tuple[list[str], list[str], list[str]]:
-    '''
+from netCDF4 import Dataset
+
+
+def ncdump(
+    nc_fid: Dataset, verb: bool = True
+) -> tuple[list[str], list[str], list[str]]:
+    """
     ncdump outputs dimensions, variables and their attribute information.
     The information is similar to that of NCAR's ncdump utility.
     ncdump requires a valid instance of Dataset.
@@ -41,7 +44,7 @@ def ncdump(nc_fid: Dataset,
     nc_vars : list
         Names of the variables in each top-level group (or in the root
         group if the file has no groups)
-    '''
+    """
 
     def print_ncattr(key: str, group: Dataset | None = None) -> None:
         """
@@ -58,17 +61,16 @@ def ncdump(nc_fid: Dataset,
         try:
             print("\t\ttype:", repr(variables[key].dtype))
             for ncattr in variables[key].ncattrs():
-                print('\t\t%s:' % ncattr,\
-                      repr(variables[key].getncattr(ncattr)))
+                print(f"\t\t{ncattr}:", repr(variables[key].getncattr(ncattr)))
         except KeyError:
-            print("\t\tWARNING: %s does not contain variable attributes" % key)
+            print(f"\t\tWARNING: {key} does not contain variable attributes")
 
     # NetCDF global attributes
     nc_attrs = nc_fid.ncattrs()
     if verb:
         print("NetCDF Global Attributes:")
         for nc_attr in nc_attrs:
-            print('\t%s:' % nc_attr, repr(nc_fid.getncattr(nc_attr)))
+            print(f"\t{nc_attr}:", repr(nc_fid.getncattr(nc_attr)))
     nc_dims = [dim for dim in nc_fid.dimensions]  # list of nc dimensions
     # Dimension shape information.
     if verb:
@@ -90,27 +92,27 @@ def ncdump(nc_fid: Dataset,
             print(f"NetCDF variable information for group {group_name}:")
             for var in group_vars:
                 if var not in nc_dims:
-                    print('\tName:', var)
+                    print("\tName:", var)
                     print("\t\tdimensions:", group.variables[var].dimensions)
                     print("\t\tsize:", group.variables[var].size)
                     print_ncattr(var, group)
     return nc_attrs, nc_dims, nc_vars
 
+
 def make_parser() -> argparse.ArgumentParser:
     linebreaks = argparse.RawTextHelpFormatter
     descrip = textwrap.dedent(__doc__ or "")
-    parser = argparse.ArgumentParser(formatter_class=linebreaks,
-                                     description=descrip)
-    parser.add_argument('ncfile', type=str, help='path to netcdf file to dump')
+    parser = argparse.ArgumentParser(formatter_class=linebreaks, description=descrip)
+    parser.add_argument("ncfile", type=str, help="path to netcdf file to dump")
     return parser
+
 
 def main(args: list[str] | None = None) -> None:
     parser = make_parser()
     opts = parser.parse_args(args)
     with Dataset(opts.ncfile) as nc_in:
         ncdump(nc_in)
-    
+
 
 if __name__ == "__main__":
     main()
-    

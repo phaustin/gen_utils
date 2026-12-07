@@ -19,26 +19,27 @@ Examples:
     killprocs my_model.py   # stop runs of a particular script
     killprocs python        # stop every python process (careful!)
 """
-import psutil
-from .helper_funs import make_tuple, match_key
 
 import argparse
 import textwrap
 from typing import Any
 
+import psutil
+
+from .helper_funs import make_tuple, match_key
+
 
 def on_terminate(proc: psutil.Process) -> None:
-    print("process {} terminated with exit code {}".format(
-               proc, proc.returncode))  # type: ignore[attr-defined]  # set by wait_procs
+    print(f"process {proc} terminated with exit code {proc.returncode}")  # type: ignore[attr-defined]  # set by wait_procs
+
 
 def make_parser() -> argparse.ArgumentParser:
     linebreaks = argparse.RawTextHelpFormatter
-    descrip = textwrap.dedent(globals()['__doc__'])
-    parser = argparse.ArgumentParser(formatter_class=linebreaks,
-                                     description=descrip)
-    parser.add_argument('snip', type=str,
-                        help='text to look for in the command line')
+    descrip = textwrap.dedent(globals()["__doc__"])
+    parser = argparse.ArgumentParser(formatter_class=linebreaks, description=descrip)
+    parser.add_argument("snip", type=str, help="text to look for in the command line")
     return parser
+
 
 def main(args: list[str] | None = None) -> None:
     """
@@ -48,18 +49,18 @@ def main(args: list[str] | None = None) -> None:
     parser = make_parser()
     opts = parser.parse_args(args)
     keepit: dict[int, Any] = {}
-    keys = ['time', 'name', 'cmdline', 'proc']
+    keys = ["time", "name", "cmdline", "proc"]
     for proc in psutil.process_iter():
         try:
-            the_dict = dict(zip(keys, (proc.create_time(), proc.exe(),
-                                       proc.cmdline(), proc)))
+            the_dict = dict(
+                zip(keys, (proc.create_time(), proc.exe(), proc.cmdline(), proc))
+            )
             keepit[proc.pid] = make_tuple(the_dict)
-        except (psutil.ZombieProcess, psutil.AccessDenied,
-                psutil.NoSuchProcess):
+        except (psutil.ZombieProcess, psutil.AccessDenied, psutil.NoSuchProcess):
             pass
         except FileNotFoundError:
             pass
-    print(f'in killprocs, looking for {opts.snip}')
+    print(f"in killprocs, looking for {opts.snip}")
     #
     # don't kill this process or the emacs python parser
     #
@@ -67,9 +68,9 @@ def main(args: list[str] | None = None) -> None:
     proclist: list[Any] = []
     cmdlist: list[str] = []
     for the_tup in keepit.values():
-        string_cmd = ' '.join(the_tup.cmdline)
+        string_cmd = " ".join(the_tup.cmdline)
         key = match_key(string_cmd)
-        if snip in key and 'killprocs' not in key and 'elpy' not in key:
+        if snip in key and "killprocs" not in key and "elpy" not in key:
             proclist.append(the_tup)
             cmdlist.append(string_cmd)
 
@@ -82,9 +83,9 @@ def main(args: list[str] | None = None) -> None:
         except (psutil.NoSuchProcess, psutil.AccessDenied):
             continue
         good_procs.append(the_tup.proc)
-        print(f'terminating: {the_cmd}')
+        print(f"terminating: {the_cmd}")
 
-    gone, alive = psutil.wait_procs(good_procs, timeout=3, callback=on_terminate)
+    _gone, alive = psutil.wait_procs(good_procs, timeout=3, callback=on_terminate)
 
     for p in alive:
         try:
@@ -94,6 +95,4 @@ def main(args: list[str] | None = None) -> None:
 
 
 if __name__ == "__main__":
-
     main()
-    

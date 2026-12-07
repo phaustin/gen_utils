@@ -108,7 +108,7 @@ def to_myst(md: str, md_path: Path, title: str | None) -> str:
         body = m.group(1).strip()
         return f"\n```{{math}}\n{body}\n```\n"
 
-    md = re.sub(r"\$\$(.+?)\$\$", math_block, md, flags=re.S)
+    md = re.sub(r"\$\$(.+?)\$\$", math_block, md, flags=re.DOTALL)
 
     # Inline math: \( ... \)  ->  $...$   (MyST supports dollar math)
     md = re.sub(r"\\\((.+?)\\\)", r"$\1$", md)
@@ -124,7 +124,9 @@ def to_myst(md: str, md_path: Path, title: str | None) -> str:
             src = Path(src).resolve().relative_to(md_path.parent.resolve()).as_posix()
         except ValueError:
             pass
-        caption = alt if alt and not alt.lower().endswith((".png", ".jpg", ".jpeg")) else ""
+        caption = (
+            alt if alt and not alt.lower().endswith((".png", ".jpg", ".jpeg")) else ""
+        )
         return (
             f"\n```{{figure}} {src}\n:name: fig-{md_path.stem}-{fig_n}\n:width: 80%\n\n"
             f"{caption}\n```\n"
@@ -133,7 +135,7 @@ def to_myst(md: str, md_path: Path, title: str | None) -> str:
     md = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", figure, md)
 
     # Drop page-break rules / marker page markers and collapse blank runs
-    md = re.sub(r"^\s*-{3,}\s*$", "", md, flags=re.M)
+    md = re.sub(r"^\s*-{3,}\s*$", "", md, flags=re.MULTILINE)
     md = re.sub(r"\n{3,}", "\n\n", md).strip() + "\n"
 
     front = "---\n"
@@ -147,16 +149,21 @@ def to_myst(md: str, md_path: Path, title: str | None) -> str:
 @click.argument("pdf", type=click.Path(exists=True, dir_okay=False, path_type=Path))
 @click.option("--pages", required=True, help="1-based pages, e.g. '3' or '3-5,8'")
 @click.option(
-    "-o", "--output", type=click.Path(dir_okay=False, path_type=Path),
+    "-o",
+    "--output",
+    type=click.Path(dir_okay=False, path_type=Path),
     help="output .md (default: <pdf>_p<pages>.md)",
 )
 @click.option(
-    "--backend", type=click.Choice(["pymupdf", "marker"]), default="pymupdf",
+    "--backend",
+    type=click.Choice(["pymupdf", "marker"]),
+    default="pymupdf",
     show_default=True,
 )
 @click.option("--title", help="title for the MyST frontmatter")
 @click.option(
-    "--img-dir", type=click.Path(file_okay=False, path_type=Path),
+    "--img-dir",
+    type=click.Path(file_okay=False, path_type=Path),
     help="where to write images (default: <output>_images/)",
 )
 def main(

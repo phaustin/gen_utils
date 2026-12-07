@@ -41,7 +41,9 @@ def _make_pdf(path: Path) -> None:
     doc.new_page().insert_text((72, 72), "Page one text", fontsize=12)
     page = doc.new_page()
     page.insert_text((72, 72), "Conservation of energy", fontsize=24)
-    page.insert_text((72, 110), "The first law relates heating and working.", fontsize=11)
+    page.insert_text(
+        (72, 110), "The first law relates heating and working.", fontsize=11
+    )
     pix = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 200, 120), False)
     pix.clear_with(180)
     page.insert_image(pymupdf.Rect(72, 150, 372, 330), pixmap=pix)
@@ -68,4 +70,6 @@ def test_convert_pymupdf(tmp_path):
     # the image is written next to the output and referenced relatively
     images = list((tmp_path / "notes_p2_images").glob("*.png"))
     assert len(images) == 1
-    assert f"```{{figure}} notes_p2_images/{images[0].name}\n:name: fig-notes_p2-1" in text
+    assert (
+        f"```{{figure}} notes_p2_images/{images[0].name}\n:name: fig-notes_p2-1" in text
+    )

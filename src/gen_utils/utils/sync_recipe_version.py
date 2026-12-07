@@ -50,7 +50,9 @@ def version_from_tag(tag: str) -> str:
 
 
 def git(*args: str, cwd: StrPath | None = None) -> str:
-    result = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
+    result = subprocess.run(
+        ["git", *args], check=False, cwd=cwd, capture_output=True, text=True
+    )
     if result.returncode != 0:
         raise RuntimeError(result.stderr.strip() or f"git {' '.join(args)} failed")
     return result.stdout.strip()
@@ -104,13 +106,17 @@ def set_recipe_version(text: str, version: str) -> str:
 
 
 @click.command(help=__doc__, context_settings={"help_option_names": ["-h", "--help"]})
-@click.option("--tag", help="Tag to take the version from (default: latest v* tag on HEAD).")
+@click.option(
+    "--tag", help="Tag to take the version from (default: latest v* tag on HEAD)."
+)
 @click.option(
     "--recipe",
     type=click.Path(dir_okay=False, path_type=Path),
     help="Recipe to update (default: recipe/recipe.yaml in the git repo root).",
 )
-@click.option("--check", is_flag=True, help="Don't write; exit 1 if the versions differ.")
+@click.option(
+    "--check", is_flag=True, help="Don't write; exit 1 if the versions differ."
+)
 def main(tag: str | None, recipe: Path | None, check: bool) -> None:
     try:
         tag = tag or latest_tag()
