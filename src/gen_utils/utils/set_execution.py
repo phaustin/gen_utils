@@ -18,7 +18,9 @@ Usage:
 import json
 import subprocess
 import sys
+from collections.abc import Iterable, Mapping, MutableMapping
 from pathlib import Path
+from typing import Any
 
 import click
 import nbformat
@@ -27,7 +29,7 @@ import yaml
 DELIM = "---\n"
 
 
-def split_frontmatter(text):
+def split_frontmatter(text: str) -> tuple[dict[str, Any], str]:
     """Return (frontmatter_dict, body). Raise ValueError if no frontmatter."""
     if not text.startswith(DELIM):
         raise ValueError("no YAML frontmatter")
@@ -39,19 +41,19 @@ def split_frontmatter(text):
     return yaml.safe_load(header) or {}, body
 
 
-def join_frontmatter(meta, body):
+def join_frontmatter(meta: Mapping[str, Any], body: str) -> str:
     header = yaml.safe_dump(meta, sort_keys=False, default_flow_style=False, allow_unicode=True)
     return DELIM + header + DELIM + body
 
 
-def is_skipped(meta):
+def is_skipped(meta: Mapping[str, Any]) -> bool:
     execute = meta.get("execute")
     if isinstance(execute, dict) and "skip" in execute:
         return bool(execute["skip"])
     return bool(meta.get("skip_execution", False))
 
 
-def set_skip(meta, skip):
+def set_skip(meta: MutableMapping[str, Any], skip: bool) -> bool:
     """Mutate meta so that execution is skipped (skip=True) or enabled. Return True if changed."""
     before = json.dumps(meta, sort_keys=True)
     meta.pop("skip_execution", None)  # deprecated key; normalise to execute.skip
@@ -68,7 +70,7 @@ def set_skip(meta, skip):
     return json.dumps(meta, sort_keys=True) != before
 
 
-def sync_ipynb(md_path, skip, dry_run):
+def sync_ipynb(md_path: Path, skip: bool, dry_run: bool) -> bool:
     """Regenerate the paired .ipynb from the .md, keeping existing outputs.
 
     ``jupytext --update`` preserves notebook-level metadata already in the ipynb,
@@ -92,12 +94,12 @@ def sync_ipynb(md_path, skip, dry_run):
     return True
 
 
-def ipynb_skip(ipynb):
+def ipynb_skip(ipynb: Path) -> bool:
     return is_skipped(nbformat.read(ipynb, as_version=nbformat.NO_CONVERT).metadata)
 
 
-def resolve(paths):
-    seen = []
+def resolve(paths: Iterable[str]) -> list[Path]:
+    seen: list[Path] = []
     for p in paths:
         md = Path(p).with_suffix(".md")
         if not md.is_file():
@@ -113,7 +115,7 @@ def resolve(paths):
 @click.argument("files", nargs=-1, required=True)
 @click.option("--dry-run", is_flag=True, help="Show changes without writing.")
 @click.option("--no-sync", is_flag=True, help="Don't update the paired .ipynb files.")
-def main(action, files, dry_run, no_sync):
+def main(action: str, files: tuple[str, ...], dry_run: bool, no_sync: bool) -> None:
     failures = 0
     for md in resolve(files):
         text = md.read_text(encoding="utf-8")

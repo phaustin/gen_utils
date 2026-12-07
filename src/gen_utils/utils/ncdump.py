@@ -18,7 +18,8 @@ import argparse
 from netCDF4 import Dataset
 import textwrap
 
-def ncdump(nc_fid, verb=True):
+def ncdump(nc_fid: Dataset,
+           verb: bool = True) -> tuple[list[str], list[str], list[str]]:
     '''
     ncdump outputs dimensions, variables and their attribute information.
     The information is similar to that of NCAR's ncdump utility.
@@ -42,7 +43,7 @@ def ncdump(nc_fid, verb=True):
         group if the file has no groups)
     '''
 
-    def print_ncattr(key, group=None):
+    def print_ncattr(key: str, group: Dataset | None = None) -> None:
         """
         Prints the NetCDF file attributes for a given key
 
@@ -78,10 +79,10 @@ def ncdump(nc_fid, verb=True):
             print_ncattr(dim)
     # Variable information: one entry per top-level group, or the root group
     # if there are none.  nc_vars collects the variable names from all of them.
-    groups = list(nc_fid.groups.items())
+    groups: list[tuple[str, Dataset]] = list(nc_fid.groups.items())
     if not groups:
         groups = [("root", nc_fid)]
-    nc_vars = []
+    nc_vars: list[str] = []
     for group_name, group in groups:
         group_vars = list(group.variables)
         nc_vars.extend(group_vars)
@@ -95,18 +96,18 @@ def ncdump(nc_fid, verb=True):
                     print_ncattr(var, group)
     return nc_attrs, nc_dims, nc_vars
 
-def make_parser():
+def make_parser() -> argparse.ArgumentParser:
     linebreaks = argparse.RawTextHelpFormatter
-    descrip = textwrap.dedent(__doc__)
+    descrip = textwrap.dedent(__doc__ or "")
     parser = argparse.ArgumentParser(formatter_class=linebreaks,
                                      description=descrip)
     parser.add_argument('ncfile', type=str, help='path to netcdf file to dump')
     return parser
 
-def main(args=None):
+def main(args: list[str] | None = None) -> None:
     parser = make_parser()
-    args=parser.parse_args(args)
-    with Dataset(args.ncfile) as nc_in:
+    opts = parser.parse_args(args)
+    with Dataset(opts.ncfile) as nc_in:
         ncdump(nc_in)
     
 

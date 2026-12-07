@@ -16,20 +16,37 @@ Examples:
     ports_in_use --port 8888    # who is using port 8888?
     sudo ports_in_use --listen  # include system services
 """
+from __future__ import annotations
+
 import argparse
 import socket
 import textwrap
-from collections import namedtuple
+from collections.abc import Iterable, Sequence
+from typing import TYPE_CHECKING, NamedTuple
 
 import psutil
 
-Row = namedtuple("Row", "proto port laddr raddr state pid user name")
+if TYPE_CHECKING:
+    # only read by type checkers; never imported at runtime
+    from psutil._ntuples import pconn, sconn
 
-HEADERS = ("PROTO", "PORT", "LOCAL ADDR", "REMOTE", "STATE",
+
+class Row(NamedTuple):
+    proto: str
+    port: str
+    laddr: str
+    raddr: str
+    state: str
+    pid: str
+    user: str
+    name: str
+
+
+HEADERS: tuple[str, ...] = ("PROTO", "PORT", "LOCAL ADDR", "REMOTE", "STATE",
            "PID", "USER", "APPLICATION")
 
 
-def make_parser():
+def make_parser() -> argparse.ArgumentParser:
     linebreaks = argparse.RawTextHelpFormatter
     descrip = textwrap.dedent(globals()['__doc__'])
     parser = argparse.ArgumentParser(formatter_class=linebreaks,
@@ -41,7 +58,7 @@ def make_parser():
     return parser
 
 
-def get_connections():
+def get_connections() -> list[tuple[sconn | pconn, int | None]]:
     """
     Return a list of (connection, pid) for every inet socket we can see.
 
@@ -54,7 +71,7 @@ def get_connections():
         return [(c, c.pid) for c in psutil.net_connections(kind='inet')]
     except psutil.AccessDenied:
         pass
-    conns = []
+    conns: list[tuple[sconn | pconn, int | None]] = []
     for proc in psutil.process_iter():
         try:
             conns.extend((c, proc.pid)
@@ -65,7 +82,8 @@ def get_connections():
     return conns
 
 
-def proc_info(pid, cache):
+def proc_info(pid: int | None,
+              cache: dict[int, tuple[str, str]]) -> tuple[str, str]:
     """Return (user, name) for pid, or ('', '') if it can't be read."""
     if pid is None:
         return '', ''
@@ -84,10 +102,11 @@ def proc_info(pid, cache):
     return cache[pid]
 
 
-def make_rows(conns, listen=False, port=None):
+def make_rows(conns: Iterable[tuple[sconn | pconn, int | None]],
+              listen: bool = False, port: int | None = None) -> list[Row]:
     """Turn (connection, pid) pairs into sorted, de-duplicated Rows."""
-    cache = {}
-    rows = set()
+    cache: dict[int, tuple[str, str]] = {}
+    rows: set[Row] = set()
     for conn, pid in conns:
         proto = 'TCP' if conn.type == socket.SOCK_STREAM else 'UDP'
         if conn.family == socket.AF_INET6:
@@ -111,23 +130,23 @@ def make_rows(conns, listen=False, port=None):
                                        r.name, r.raddr))
 
 
-def format_table(rows):
+def format_table(rows: Sequence[Row]) -> str:
     """Return the rows as a column-aligned text table."""
     widths = [max([len(h)] + [len(r[i]) for r in rows])
               for i, h in enumerate(HEADERS)]
     fmt = '  '.join('{{:<{}}}'.format(w) for w in widths)
-    lines = [HEADERS, ['-' * w for w in widths]] + list(rows)
+    lines: list[Sequence[str]] = [HEADERS, ['-' * w for w in widths], *rows]
     return '\n'.join(fmt.format(*line).rstrip() for line in lines)
 
 
-def main(args=None):
+def main(args: list[str] | None = None) -> list[Row]:
     """
     args: optional -- if missing then args will be taken from command line
           or pass a list such as ['--listen']
     """
     parser = make_parser()
-    args = parser.parse_args(args)
-    rows = make_rows(get_connections(), listen=args.listen, port=args.port)
+    opts = parser.parse_args(args)
+    rows = make_rows(get_connections(), listen=opts.listen, port=opts.port)
     print(format_table(rows))
     print('\n{} socket(s)'.format(len(rows)))
     return rows

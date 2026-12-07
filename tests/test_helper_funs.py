@@ -29,3 +29,5 @@ def test_nudge():
     p = np.array([1.0, 1.0, 2.0, 3.0, 3.0, 4.0])
     expected = np.array([1, 1.001, 2, 3, 3.003, 4])  # +0.1% of the repeated value
     np.testing.assert_allclose(hf.nudge(p), expected)
+    # the input array is left unchanged
+    np.testing.assert_array_equal(p, [1.0, 1.0, 2.0, 3.0, 3.0, 4.0])

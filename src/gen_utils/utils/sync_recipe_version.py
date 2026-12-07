@@ -21,12 +21,15 @@ Release workflow:
 
 """
 
+import os
 import re
 import subprocess
 import sys
 from pathlib import Path
 
 import click
+
+StrPath = str | os.PathLike[str]
 
 TAG_RE = re.compile(r"^v(\d+(?:\.\d+)*(?:[.+-]?[0-9A-Za-z.+-]+)?)$")
 
@@ -38,7 +41,7 @@ VERSION_LINE_RE = re.compile(
 )
 
 
-def version_from_tag(tag):
+def version_from_tag(tag: str) -> str:
     """Return the version for a v* tag, e.g. 'v0.3.1' -> '0.3.1'."""
     match = TAG_RE.match(tag.strip())
     if not match:
@@ -46,14 +49,14 @@ def version_from_tag(tag):
     return match.group(1)
 
 
-def git(*args, cwd=None):
+def git(*args: str, cwd: StrPath | None = None) -> str:
     result = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
     if result.returncode != 0:
         raise RuntimeError(result.stderr.strip() or f"git {' '.join(args)} failed")
     return result.stdout.strip()
 
 
-def latest_tag(cwd=None):
+def latest_tag(cwd: StrPath | None = None) -> str:
     """Return the most recent v* tag reachable from HEAD."""
     try:
         return git("describe", "--tags", "--abbrev=0", "--match", "v*", cwd=cwd)
@@ -61,11 +64,11 @@ def latest_tag(cwd=None):
         raise RuntimeError(f"no v* tag found on this branch ({err})") from None
 
 
-def default_recipe(cwd=None):
+def default_recipe(cwd: StrPath | None = None) -> Path:
     return Path(git("rev-parse", "--show-toplevel", cwd=cwd)) / "recipe" / "recipe.yaml"
 
 
-def find_version_line(lines):
+def find_version_line(lines: list[str]) -> int:
     """Return the index of the version line in the context: block."""
     in_context = False
     for i, line in enumerate(lines):
@@ -80,18 +83,21 @@ def find_version_line(lines):
     raise ValueError("no 'version:' entry found in the recipe's context: block")
 
 
-def get_recipe_version(text):
+def get_recipe_version(text: str) -> str:
     lines = text.splitlines(keepends=True)
-    return VERSION_LINE_RE.match(lines[find_version_line(lines)]).group("value")
+    m = VERSION_LINE_RE.match(lines[find_version_line(lines)])
+    assert m is not None  # find_version_line only returns matching lines
+    return m.group("value")
 
 
-def set_recipe_version(text, version):
+def set_recipe_version(text: str, version: str) -> str:
     """Return text with the context version replaced by version."""
     lines = text.splitlines(keepends=True)
     i = find_version_line(lines)
     body = lines[i].rstrip("\r\n")
     ending = lines[i][len(body) :]
     m = VERSION_LINE_RE.match(body)
+    assert m is not None  # find_version_line only returns matching lines
     quote = m.group("quote") or '"'  # quote it so 1.10 isn't read as a float
     lines[i] = f"{m.group('lead')}{quote}{version}{quote}{m.group('rest')}{ending}"
     return "".join(lines)
@@ -105,7 +111,7 @@ def set_recipe_version(text, version):
     help="Recipe to update (default: recipe/recipe.yaml in the git repo root).",
 )
 @click.option("--check", is_flag=True, help="Don't write; exit 1 if the versions differ.")
-def main(tag, recipe, check):
+def main(tag: str | None, recipe: Path | None, check: bool) -> None:
     try:
         tag = tag or latest_tag()
         version = version_from_tag(tag)

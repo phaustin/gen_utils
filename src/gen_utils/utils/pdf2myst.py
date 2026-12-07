@@ -52,7 +52,7 @@ def _missing(backend: str, package: str) -> click.ClickException:
 
 def convert_pymupdf(pdf: Path, pages: list[int], img_dir: Path) -> str:
     try:
-        import pymupdf4llm
+        import pymupdf4llm  # type: ignore[import-not-found]  # optional backend
     except ImportError:
         raise _missing("pymupdf", "pymupdf4llm") from None
 
@@ -69,10 +69,11 @@ def convert_pymupdf(pdf: Path, pages: list[int], img_dir: Path) -> str:
 
 def convert_marker(pdf: Path, pages: list[int], img_dir: Path) -> str:
     try:
-        from marker.config.parser import ConfigParser
-        from marker.converters.pdf import PdfConverter
-        from marker.models import create_model_dict
-        from marker.output import text_from_rendered
+        # optional backend
+        from marker.config.parser import ConfigParser  # type: ignore[import-not-found]
+        from marker.converters.pdf import PdfConverter  # type: ignore[import-not-found]
+        from marker.models import create_model_dict  # type: ignore[import-not-found]
+        from marker.output import text_from_rendered  # type: ignore[import-not-found]
     except ImportError:
         raise _missing("marker", "marker-pdf") from None
 
@@ -103,7 +104,7 @@ def convert_marker(pdf: Path, pages: list[int], img_dir: Path) -> str:
 
 def to_myst(md: str, md_path: Path, title: str | None) -> str:
     # Display math: $$ ... $$  ->  ```{math} block
-    def math_block(m):
+    def math_block(m: re.Match[str]) -> str:
         body = m.group(1).strip()
         return f"\n```{{math}}\n{body}\n```\n"
 
@@ -115,7 +116,7 @@ def to_myst(md: str, md_path: Path, title: str | None) -> str:
     # Images  ![alt](path)  ->  figure directive with path relative to the .md
     fig_n = 0
 
-    def figure(m):
+    def figure(m: re.Match[str]) -> str:
         nonlocal fig_n
         fig_n += 1
         alt, src = m.group(1), m.group(2)
@@ -158,7 +159,14 @@ def to_myst(md: str, md_path: Path, title: str | None) -> str:
     "--img-dir", type=click.Path(file_okay=False, path_type=Path),
     help="where to write images (default: <output>_images/)",
 )
-def main(pdf, pages, output, backend, title, img_dir):
+def main(
+    pdf: Path,
+    pages: str,
+    output: Path | None,
+    backend: str,
+    title: str | None,
+    img_dir: Path | None,
+) -> None:
     page_list = parse_pages(pages)
     out = output or pdf.with_name(f"{pdf.stem}_p{pages.replace(',', '_')}.md")
     img_dir = img_dir or out.with_name(f"{out.stem}_images")

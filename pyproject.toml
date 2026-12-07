@@ -77,6 +77,13 @@ gen_utils = { path = ".", editable = true }
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
+# type checking: pyright (run "pyright" from the repo root)
+[tool.pyright]
+include = ["src"]
+pythonVersion = "3.10"   # match requires-python, so newer syntax is flagged
+venvPath = ".pixi/envs"
+venv = "default"
+
 # "pdf" environment for pdf2myst development and tests: pixi run -e pdf pytest
 # pymupdf4llm is not on conda-forge, so it stays out of [project].dependencies
 # and the conda recipe. It depends on onnxruntime, which has no Python 3.15
