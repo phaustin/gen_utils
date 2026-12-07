@@ -64,6 +64,7 @@ pytest = ">=9.2.0,<10"
 rattler-build = "*"
 setuptools_scm = ">=10.3.4,<11"
 anaconda-auth = ">=0.15.3,<0.16"
+pyright = ">=1.1.414,<2"
 
 [tool.pixi.tasks]
 build-conda = "rm -rf output && rattler-build build --recipe recipe/recipe.yaml --output-dir output"
