@@ -2,6 +2,7 @@ import os
 import socket
 
 import pytest
+from click.testing import CliRunner
 
 from gen_utils.utils import ports_in_use as piu
 
@@ -17,7 +18,7 @@ def listener():
 
 
 def test_finds_own_listening_port(listener, capsys):
-    rows = piu.main(["--listen", "--port", str(listener)])
+    rows = piu.list_ports(listen=True, port=listener)
     assert len(rows) == 1
     row = rows[0]
     assert row.proto == "TCP"
@@ -28,6 +29,13 @@ def test_finds_own_listening_port(listener, capsys):
     out = capsys.readouterr().out
     assert "APPLICATION" in out
     assert "1 socket(s)" in out
+
+
+def test_cli_options(listener):
+    result = CliRunner().invoke(piu.main, ["--listen", "--port", str(listener)])
+    assert result.exit_code == 0, result.output
+    assert "1 socket(s)" in result.output
+    assert str(listener) in result.output
 
 
 def test_listen_filter_excludes_connected_sockets(listener):

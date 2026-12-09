@@ -8,24 +8,25 @@ against its arguments.  That makes it handy for stopping everything
 launched from one installation or environment.  Each match is sent
 SIGTERM; anything still running after 3 seconds is sent SIGKILL.
 
-On Windows, matching ignores case and treats / and \\ as the same, and
+On Windows, matching ignores case and treats forward and back slashes
+as the same, and
 there is no gentle SIGTERM: each match is stopped immediately (psutil's
 terminate() and kill() both call TerminateProcess).
 
 Processes whose command line contains "killjobs" or "elpy" are never
 touched, and processes you are not allowed to inspect are skipped.
 
+\b
 Examples:
     killjobs miniforge3     # stop everything run from ~/miniforge3
     killjobs envs/work      # stop everything run from the "work" env
-                            # (envs\\work also works on Windows)
+                            # (a back slash also works on Windows)
 """
 
-import argparse
-import textwrap
 from types import SimpleNamespace
 from typing import Any
 
+import click
 import psutil
 
 from .helper_funs import match_key
@@ -35,23 +36,11 @@ def on_terminate(proc: psutil.Process) -> None:
     print(f"process {proc} terminated with exit code {proc.returncode}")  # type: ignore[attr-defined]  # set by wait_procs
 
 
-def make_parser() -> argparse.ArgumentParser:
-    linebreaks = argparse.RawTextHelpFormatter
-    descrip = textwrap.dedent(globals()["__doc__"])
-    parser = argparse.ArgumentParser(formatter_class=linebreaks, description=descrip)
-    parser.add_argument(
-        "snip", type=str, help="text to look for in the executable path"
-    )
-    return parser
+def kill_by_exe(snip: str) -> None:
+    """Terminate every process whose executable path contains snip.
 
-
-def main(args: list[str] | None = None) -> None:
+    See the module docstring for the matching rules.
     """
-    args: optional -- if missing then args will be taken from command line
-          or pass [h5_file] -- list with name of h5_file to open
-    """
-    parser = make_parser()
-    opts = parser.parse_args(args)
     keepit: dict[int, SimpleNamespace] = {}
     for proc in psutil.process_iter():
         try:
@@ -68,11 +57,11 @@ def main(args: list[str] | None = None) -> None:
             FileNotFoundError,
         ):
             pass  # can't inspect this process; skip it
-    print(f"in killjobs.py, looking for {opts.snip}")
+    print(f"in killjobs.py, looking for {snip}")
     #
     # don't kill this process or the emacs python parser
     #
-    snip = match_key(opts.snip)
+    snip = match_key(snip)
     proclist: list[Any] = []
     for the_tup in keepit.values():
         cmd_key = match_key(" ".join(the_tup.cmdline))
@@ -101,6 +90,12 @@ def main(args: list[str] | None = None) -> None:
             p.kill()
         except (psutil.NoSuchProcess, psutil.AccessDenied):
             pass
+
+
+@click.command(help=__doc__, context_settings={"help_option_names": ["-h", "--help"]})
+@click.argument("snip")
+def main(snip: str) -> None:
+    kill_by_exe(snip)
 
 
 if __name__ == "__main__":

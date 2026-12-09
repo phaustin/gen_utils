@@ -10,6 +10,7 @@ import uuid
 
 import psutil
 import pytest
+from click.testing import CliRunner
 
 from gen_utils.utils import helper_funs, killjobs, killprocs
 
@@ -84,7 +85,7 @@ def test_killjobs_kills_matching_process(tmp_path_factory, capsys):
         snip = snip.upper()  # matching is case-insensitive on Windows
     try:
         assert proc.poll() is None  # still running before killjobs
-        killjobs.main([snip])
+        killjobs.kill_by_exe(snip)
         assert_stopped(proc, capsys.readouterr().out)
     finally:
         proc.kill()
@@ -102,7 +103,7 @@ def test_killjobs_process_vanishing_before_terminate(
 
     monkeypatch.setattr(psutil.Process, "terminate", gone)
     try:
-        killjobs.main([snip])  # must not raise
+        killjobs.kill_by_exe(snip)  # must not raise
         assert "terminating" not in capsys.readouterr().out
         assert proc.poll() is None  # left alone, since terminate "failed"
     finally:
@@ -125,7 +126,7 @@ def test_killprocs_kills_by_command_line(capsys):
                 pass
             time.sleep(0.05)
         snip = token.upper() if WINDOWS else token
-        killprocs.main([snip])
+        killprocs.kill_by_cmdline(snip)
         out = capsys.readouterr().out
         assert "terminating:" in out and token in out
         if not WINDOWS:
@@ -133,3 +134,20 @@ def test_killprocs_kills_by_command_line(capsys):
         proc.wait(timeout=5)
     finally:
         proc.kill()
+
+
+def test_killjobs_cli(tmp_path_factory):
+    proc, snip = start_sleeper(tmp_path_factory)
+    try:
+        result = CliRunner().invoke(killjobs.main, [snip])
+        assert result.exit_code == 0, result.output
+        assert_stopped(proc, result.output)
+    finally:
+        proc.kill()
+
+
+@pytest.mark.parametrize("cmd", [killjobs.main, killprocs.main])
+def test_cli_needs_snip(cmd):
+    result = CliRunner().invoke(cmd, [])
+    assert result.exit_code == 2
+    assert "Missing argument 'SNIP'" in result.output

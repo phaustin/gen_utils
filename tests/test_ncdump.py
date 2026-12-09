@@ -1,4 +1,5 @@
 import numpy as np
+from click.testing import CliRunner
 from netCDF4 import Dataset
 
 from gen_utils.utils import ncdump as nd
@@ -49,10 +50,17 @@ def test_ncdump_prints_group_variable_attributes(tmp_path, capsys):
     assert "WARNING: pres" not in out
 
 
-def test_main_cli(tmp_path, capsys):
+def test_main_cli(tmp_path):
     path = tmp_path / "flat.nc"
     make_flat(path)
-    nd.main([str(path)])
-    out = capsys.readouterr().out
+    result = CliRunner().invoke(nd.main, [str(path)])
+    assert result.exit_code == 0, result.output
+    out = result.output
     assert "title: 'flat test'" in out
     assert "units: 'K'" in out
+
+
+def test_main_cli_missing_file(tmp_path):
+    result = CliRunner().invoke(nd.main, [str(tmp_path / "nope.nc")])
+    assert result.exit_code == 2
+    assert "does not exist" in result.output

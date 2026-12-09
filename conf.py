@@ -1,6 +1,9 @@
 # Sphinx configuration for the gen_utils documentation.
-# Pages are written in Markdown (MyST); API docs come from docstrings via autodoc.
+# Pages are written in Markdown (MyST); API docs come from docstrings via autodoc;
+# command-line tools are documented from their click commands by sphinx-click.
 from importlib.metadata import version as _pkg_version
+
+import click
 
 # -- Project information -----------------------------------------------------
 project = "gen_utils"
@@ -17,6 +20,7 @@ extensions = [
     "sphinx.ext.autodoc",
     "sphinx.ext.autosummary",
     "sphinx.ext.napoleon",
+    "sphinx_click",
 ]
 
 source_suffix = {
@@ -49,6 +53,30 @@ napoleon_numpy_docstring = True
 napoleon_google_docstring = False
 
 pygments_style = "sphinx"
+
+
+def _point_cli_modules_to_commands(app, what, name, obj, options, lines):
+    """A script's module docstring is also its --help text, which the
+    Command-line tools page already shows; link there instead of repeating it."""
+    if what == "module" and isinstance(getattr(obj, "main", None), click.Command):
+        command = name.rsplit(".", 1)[-1]
+        pointer = (
+            f"Functions behind the ``{command}`` command;"
+            " see :doc:`commands` for its usage."
+        )
+        lines[:] = [pointer]
+
+
+def _escape_stars_in_help(app, ctx, lines):
+    """Help text is plain text for --help, where * means a glob (e.g.
+    courseware/*.md), never reST emphasis: escape it for Sphinx."""
+    lines[:] = [line.replace("*", r"\*") for line in lines]
+
+
+def setup(app):
+    app.connect("autodoc-process-docstring", _point_cli_modules_to_commands)
+    app.connect("sphinx-click-process-description", _escape_stars_in_help)
+
 
 # -- HTML output -------------------------------------------------------------
 html_theme = "sphinx_rtd_theme"

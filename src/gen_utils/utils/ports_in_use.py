@@ -10,6 +10,7 @@ Without admin rights you may only see your own processes (on macOS,
 sockets of other users' processes are hidden).  Run it with sudo, or
 from an administrator prompt on Windows, to see everything.
 
+\b
 Examples:
     ports_in_use                # every TCP/UDP socket
     ports_in_use --listen       # only listening TCP ports and UDP sockets
@@ -19,12 +20,11 @@ Examples:
 
 from __future__ import annotations
 
-import argparse
 import socket
-import textwrap
 from collections.abc import Iterable, Sequence
 from typing import TYPE_CHECKING, NamedTuple
 
+import click
 import psutil
 
 if TYPE_CHECKING:
@@ -53,24 +53,6 @@ HEADERS: tuple[str, ...] = (
     "USER",
     "APPLICATION",
 )
-
-
-def make_parser() -> argparse.ArgumentParser:
-    linebreaks = argparse.RawTextHelpFormatter
-    descrip = textwrap.dedent(globals()["__doc__"])
-    parser = argparse.ArgumentParser(formatter_class=linebreaks, description=descrip)
-    parser.add_argument(
-        "--listen",
-        action="store_true",
-        help="show only listening TCP sockets and UDP sockets",
-    )
-    parser.add_argument(
-        "--port",
-        type=int,
-        default=None,
-        help="show only sockets whose local port is PORT",
-    )
-    return parser
 
 
 def get_connections() -> list[tuple[sconn | pconn, int | None]]:
@@ -159,17 +141,27 @@ def format_table(rows: Sequence[Row]) -> str:
     return "\n".join(fmt.format(*line).rstrip() for line in lines)
 
 
-def main(args: list[str] | None = None) -> list[Row]:
+def list_ports(listen: bool = False, port: int | None = None) -> list[Row]:
+    """Print the table of sockets in use and return its rows.
+
+    listen: show only listening TCP sockets and UDP sockets
+    port: show only sockets whose local port is port
     """
-    args: optional -- if missing then args will be taken from command line
-          or pass a list such as ['--listen']
-    """
-    parser = make_parser()
-    opts = parser.parse_args(args)
-    rows = make_rows(get_connections(), listen=opts.listen, port=opts.port)
+    rows = make_rows(get_connections(), listen=listen, port=port)
     print(format_table(rows))
     print(f"\n{len(rows)} socket(s)")
     return rows
+
+
+@click.command(help=__doc__, context_settings={"help_option_names": ["-h", "--help"]})
+@click.option(
+    "--listen", is_flag=True, help="Show only listening TCP sockets and UDP sockets."
+)
+@click.option(
+    "--port", type=int, default=None, help="Show only sockets whose local port is PORT."
+)
+def main(listen: bool, port: int | None) -> None:
+    list_ports(listen=listen, port=port)
 
 
 if __name__ == "__main__":

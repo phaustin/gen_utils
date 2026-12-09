@@ -6,17 +6,17 @@ attributes), similar to "ncdump -h".  No data values are printed.
 If the file has groups, variables are listed for each top-level group;
 otherwise they are listed for the root group.
 
+\b
 Adapted from:
     http://schubert.atmos.colostate.edu/~cslocum/netcdf_example.html
 
+\b
 Examples:
     pyncdump data/era5_2020.nc
     pyncdump output.nc | less
 """
 
-import argparse
-import textwrap
-
+import click
 from netCDF4 import Dataset
 
 
@@ -99,18 +99,10 @@ def ncdump(
     return nc_attrs, nc_dims, nc_vars
 
 
-def make_parser() -> argparse.ArgumentParser:
-    linebreaks = argparse.RawTextHelpFormatter
-    descrip = textwrap.dedent(__doc__ or "")
-    parser = argparse.ArgumentParser(formatter_class=linebreaks, description=descrip)
-    parser.add_argument("ncfile", type=str, help="path to netcdf file to dump")
-    return parser
-
-
-def main(args: list[str] | None = None) -> None:
-    parser = make_parser()
-    opts = parser.parse_args(args)
-    with Dataset(opts.ncfile) as nc_in:
+@click.command(help=__doc__, context_settings={"help_option_names": ["-h", "--help"]})
+@click.argument("ncfile", type=click.Path(exists=True, dir_okay=False))
+def main(ncfile: str) -> None:
+    with Dataset(ncfile) as nc_in:
         ncdump(nc_in)
 
 

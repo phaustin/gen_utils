@@ -7,24 +7,25 @@ SNIP is matched as a plain substring against the full command line
 name or an argument as well as the program itself.  Each match is sent
 SIGTERM; anything still running after 3 seconds is sent SIGKILL.
 
-On Windows, matching ignores case and treats / and \\ as the same, and
+On Windows, matching ignores case and treats forward and back slashes
+as the same, and
 there is no gentle SIGTERM: each match is stopped immediately (psutil's
 terminate() and kill() both call TerminateProcess).
 
 Processes whose command line contains "killprocs" or "elpy" are never
 touched, and processes you are not allowed to inspect are skipped.
 
+\b
 Examples:
     killprocs jupyter       # stop all jupyter servers and kernels
     killprocs my_model.py   # stop runs of a particular script
     killprocs python        # stop every python process (careful!)
 """
 
-import argparse
-import textwrap
 from types import SimpleNamespace
 from typing import Any
 
+import click
 import psutil
 
 from .helper_funs import match_key
@@ -34,21 +35,11 @@ def on_terminate(proc: psutil.Process) -> None:
     print(f"process {proc} terminated with exit code {proc.returncode}")  # type: ignore[attr-defined]  # set by wait_procs
 
 
-def make_parser() -> argparse.ArgumentParser:
-    linebreaks = argparse.RawTextHelpFormatter
-    descrip = textwrap.dedent(globals()["__doc__"])
-    parser = argparse.ArgumentParser(formatter_class=linebreaks, description=descrip)
-    parser.add_argument("snip", type=str, help="text to look for in the command line")
-    return parser
+def kill_by_cmdline(snip: str) -> None:
+    """Terminate every process whose command line contains snip.
 
-
-def main(args: list[str] | None = None) -> None:
+    See the module docstring for the matching rules.
     """
-    args: optional -- if missing then args will be taken from command line
-          or pass [snippet] -- string to search for in processes
-    """
-    parser = make_parser()
-    opts = parser.parse_args(args)
     keepit: dict[int, SimpleNamespace] = {}
     for proc in psutil.process_iter():
         try:
@@ -62,11 +53,11 @@ def main(args: list[str] | None = None) -> None:
             pass
         except FileNotFoundError:
             pass
-    print(f"in killprocs, looking for {opts.snip}")
+    print(f"in killprocs, looking for {snip}")
     #
     # don't kill this process or the emacs python parser
     #
-    snip = match_key(opts.snip)
+    snip = match_key(snip)
     proclist: list[Any] = []
     cmdlist: list[str] = []
     for the_tup in keepit.values():
@@ -94,6 +85,12 @@ def main(args: list[str] | None = None) -> None:
             p.kill()
         except (psutil.NoSuchProcess, psutil.AccessDenied):
             pass
+
+
+@click.command(help=__doc__, context_settings={"help_option_names": ["-h", "--help"]})
+@click.argument("snip")
+def main(snip: str) -> None:
+    kill_by_cmdline(snip)
 
 
 if __name__ == "__main__":

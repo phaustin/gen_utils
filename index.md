@@ -7,5 +7,6 @@ MyST/jupytext notebooks and rattler-build recipes.
 ```{toctree}
 :maxdepth: 1
 
+commands
 full_listing
 ```
