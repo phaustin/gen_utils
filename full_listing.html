@@ -1,0 +1,452 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full module listing &mdash; gen_utils</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=00252e5b"></script>
+      <script src="_static/doctools.js?v=9a2dae69"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Command-line tools" href="commands.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            gen_utils
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="commands.html">Command-line tools</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Full module listing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#module-gen_utils.utils.helper_funs">helper_funs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.helper_funs.match_key"><code class="docutils literal notranslate"><span class="pre">match_key()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.helper_funs.formatvar"><code class="docutils literal notranslate"><span class="pre">formatvar()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.helper_funs.test_scalar"><code class="docutils literal notranslate"><span class="pre">test_scalar()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.helper_funs.find_centers"><code class="docutils literal notranslate"><span class="pre">find_centers()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.helper_funs.nudge"><code class="docutils literal notranslate"><span class="pre">nudge()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-gen_utils.utils.killprocs">killprocs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.killprocs.kill_by_cmdline"><code class="docutils literal notranslate"><span class="pre">kill_by_cmdline()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-gen_utils.utils.killjobs">killjobs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.killjobs.kill_by_exe"><code class="docutils literal notranslate"><span class="pre">kill_by_exe()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-gen_utils.utils.ports_in_use">ports_in_use</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.ports_in_use.Row"><code class="docutils literal notranslate"><span class="pre">Row</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#gen_utils.utils.ports_in_use.Row.proto"><code class="docutils literal notranslate"><span class="pre">Row.proto</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gen_utils.utils.ports_in_use.Row.port"><code class="docutils literal notranslate"><span class="pre">Row.port</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gen_utils.utils.ports_in_use.Row.laddr"><code class="docutils literal notranslate"><span class="pre">Row.laddr</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gen_utils.utils.ports_in_use.Row.raddr"><code class="docutils literal notranslate"><span class="pre">Row.raddr</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gen_utils.utils.ports_in_use.Row.state"><code class="docutils literal notranslate"><span class="pre">Row.state</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gen_utils.utils.ports_in_use.Row.pid"><code class="docutils literal notranslate"><span class="pre">Row.pid</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gen_utils.utils.ports_in_use.Row.user"><code class="docutils literal notranslate"><span class="pre">Row.user</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gen_utils.utils.ports_in_use.Row.name"><code class="docutils literal notranslate"><span class="pre">Row.name</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.ports_in_use.get_connections"><code class="docutils literal notranslate"><span class="pre">get_connections()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.ports_in_use.proc_info"><code class="docutils literal notranslate"><span class="pre">proc_info()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.ports_in_use.make_rows"><code class="docutils literal notranslate"><span class="pre">make_rows()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.ports_in_use.format_table"><code class="docutils literal notranslate"><span class="pre">format_table()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.ports_in_use.list_ports"><code class="docutils literal notranslate"><span class="pre">list_ports()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-gen_utils.utils.ncdump">ncdump</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.ncdump.ncdump"><code class="docutils literal notranslate"><span class="pre">ncdump()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-gen_utils.utils.pdf2myst">pdf2myst</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.pdf2myst.parse_pages"><code class="docutils literal notranslate"><span class="pre">parse_pages()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-gen_utils.utils.set_execution">set_execution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.set_execution.split_frontmatter"><code class="docutils literal notranslate"><span class="pre">split_frontmatter()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.set_execution.set_skip"><code class="docutils literal notranslate"><span class="pre">set_skip()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.set_execution.sync_ipynb"><code class="docutils literal notranslate"><span class="pre">sync_ipynb()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-gen_utils.utils.sync_recipe_version">sync_recipe_version</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.sync_recipe_version.version_from_tag"><code class="docutils literal notranslate"><span class="pre">version_from_tag()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.sync_recipe_version.latest_tag"><code class="docutils literal notranslate"><span class="pre">latest_tag()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.sync_recipe_version.find_version_line"><code class="docutils literal notranslate"><span class="pre">find_version_line()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.sync_recipe_version.set_recipe_version"><code class="docutils literal notranslate"><span class="pre">set_recipe_version()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">gen_utils</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Full module listing</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/full_listing.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="full-module-listing">
+<h1>Full module listing<a class="headerlink" href="#full-module-listing" title="Link to this heading"></a></h1>
+<section id="module-gen_utils.utils.helper_funs">
+<span id="helper-funs"></span><h2>helper_funs<a class="headerlink" href="#module-gen_utils.utils.helper_funs" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.helper_funs.match_key">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.helper_funs.</span></span><span class="sig-name descname"><span class="pre">match_key</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/gen_utils/utils/helper_funs.html#match_key"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.helper_funs.match_key" title="Link to this definition"></a></dt>
+<dd><p>Normalise text for the substring matching done by killprocs/killjobs.</p>
+<p>On Windows, file names are case-insensitive and accept / or , so
+lower-case the text and turn / into (os.path.normcase).  On Linux
+and macOS the text is returned unchanged.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.helper_funs.formatvar">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.helper_funs.</span></span><span class="sig-name descname"><span class="pre">formatvar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fmtstring</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'{:5.2f}'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/gen_utils/utils/helper_funs.html#formatvar"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.helper_funs.formatvar" title="Link to this definition"></a></dt>
+<dd><p>given a formatting string, return a closure that
+takes a single number and returns a string created
+using that format</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>(</strong><strong>optional</strong><strong>)</strong> (<em>fmtstring</em>) – desired format for numeric variable</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.helper_funs.test_scalar">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.helper_funs.</span></span><span class="sig-name descname"><span class="pre">test_scalar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/gen_utils/utils/helper_funs.html#test_scalar"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.helper_funs.test_scalar" title="Link to this definition"></a></dt>
+<dd><p>return true if every argument is a scalar</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>args</strong> (<em>list</em><em> of </em><em>arguments</em>) – any number of comma-separated vector/scalar arguments</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>isscalar</strong> – true if every argument is type np.scalar</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.helper_funs.find_centers">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.helper_funs.</span></span><span class="sig-name descname"><span class="pre">find_centers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/gen_utils/utils/helper_funs.html#find_centers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.helper_funs.find_centers" title="Link to this definition"></a></dt>
+<dd><p>return a vector of bin centers given the bin edges</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>x</strong> (<em>numpy 1-d vector</em>) – vector of edges of bins</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>center</strong> – vector of centers of bins</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy 1-d vector</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.helper_funs.nudge">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.helper_funs.</span></span><span class="sig-name descname"><span class="pre">nudge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Vec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/gen_utils/utils/helper_funs.html#nudge"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.helper_funs.nudge" title="Link to this definition"></a></dt>
+<dd><p>Returns an array with the same entires as Vec (1D array), except
+all entries that are equal (within a tolerance) are “nudged” (one of the
+entires is increased by a percentage).</p>
+<p>Tests
+- - - -
+&gt;&gt;&gt; p = np.array([1.,1.,2.,3.,3.,4.])
+&gt;&gt;&gt; pnew = nudge(p)
+&gt;&gt;&gt; ptest = np.array([1, 1.001, 2, 3, 3.003, 4])
+&gt;&gt;&gt; bool(np.all(abs(ptest - pnew) &lt; 1.e-8))
+True</p>
+<p>The input is not modified, and a repeat at the start is nudged:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">p</span>
+<span class="go">array([1., 1., 2., 3., 3., 4.])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">nudge</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">]))</span>
+<span class="go">array([1.   , 1.001, 2.   ])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="module-gen_utils.utils.killprocs">
+<span id="killprocs"></span><h2>killprocs<a class="headerlink" href="#module-gen_utils.utils.killprocs" title="Link to this heading"></a></h2>
+<p>Functions behind the <code class="docutils literal notranslate"><span class="pre">killprocs</span></code> command; see <a class="reference internal" href="commands.html"><span class="doc">Command-line tools</span></a> for its usage.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.killprocs.kill_by_cmdline">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.killprocs.</span></span><span class="sig-name descname"><span class="pre">kill_by_cmdline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">snip</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/gen_utils/utils/killprocs.html#kill_by_cmdline"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.killprocs.kill_by_cmdline" title="Link to this definition"></a></dt>
+<dd><p>Terminate every process whose command line contains snip.</p>
+<p>See the module docstring for the matching rules.</p>
+</dd></dl>
+
+</section>
+<section id="module-gen_utils.utils.killjobs">
+<span id="killjobs"></span><h2>killjobs<a class="headerlink" href="#module-gen_utils.utils.killjobs" title="Link to this heading"></a></h2>
+<p>Functions behind the <code class="docutils literal notranslate"><span class="pre">killjobs</span></code> command; see <a class="reference internal" href="commands.html"><span class="doc">Command-line tools</span></a> for its usage.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.killjobs.kill_by_exe">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.killjobs.</span></span><span class="sig-name descname"><span class="pre">kill_by_exe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">snip</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/gen_utils/utils/killjobs.html#kill_by_exe"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.killjobs.kill_by_exe" title="Link to this definition"></a></dt>
+<dd><p>Terminate every process whose executable path contains snip.</p>
+<p>See the module docstring for the matching rules.</p>
+</dd></dl>
+
+</section>
+<section id="module-gen_utils.utils.ports_in_use">
+<span id="ports-in-use"></span><h2>ports_in_use<a class="headerlink" href="#module-gen_utils.utils.ports_in_use" title="Link to this heading"></a></h2>
+<p>Functions behind the <code class="docutils literal notranslate"><span class="pre">ports_in_use</span></code> command; see <a class="reference internal" href="commands.html"><span class="doc">Command-line tools</span></a> for its usage.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="gen_utils.utils.ports_in_use.Row">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">gen_utils.utils.ports_in_use.</span></span><span class="sig-name descname"><span class="pre">Row</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">proto</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">laddr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">raddr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/gen_utils/utils/ports_in_use.html#Row"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.ports_in_use.Row" title="Link to this definition"></a></dt>
+<dd><dl class="py attribute">
+<dt class="sig sig-object py" id="gen_utils.utils.ports_in_use.Row.proto">
+<span class="sig-name descname"><span class="pre">proto</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#gen_utils.utils.ports_in_use.Row.proto" title="Link to this definition"></a></dt>
+<dd><p>Alias for field number 0</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gen_utils.utils.ports_in_use.Row.port">
+<span class="sig-name descname"><span class="pre">port</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#gen_utils.utils.ports_in_use.Row.port" title="Link to this definition"></a></dt>
+<dd><p>Alias for field number 1</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gen_utils.utils.ports_in_use.Row.laddr">
+<span class="sig-name descname"><span class="pre">laddr</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#gen_utils.utils.ports_in_use.Row.laddr" title="Link to this definition"></a></dt>
+<dd><p>Alias for field number 2</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gen_utils.utils.ports_in_use.Row.raddr">
+<span class="sig-name descname"><span class="pre">raddr</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#gen_utils.utils.ports_in_use.Row.raddr" title="Link to this definition"></a></dt>
+<dd><p>Alias for field number 3</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gen_utils.utils.ports_in_use.Row.state">
+<span class="sig-name descname"><span class="pre">state</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#gen_utils.utils.ports_in_use.Row.state" title="Link to this definition"></a></dt>
+<dd><p>Alias for field number 4</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gen_utils.utils.ports_in_use.Row.pid">
+<span class="sig-name descname"><span class="pre">pid</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#gen_utils.utils.ports_in_use.Row.pid" title="Link to this definition"></a></dt>
+<dd><p>Alias for field number 5</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gen_utils.utils.ports_in_use.Row.user">
+<span class="sig-name descname"><span class="pre">user</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#gen_utils.utils.ports_in_use.Row.user" title="Link to this definition"></a></dt>
+<dd><p>Alias for field number 6</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gen_utils.utils.ports_in_use.Row.name">
+<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#gen_utils.utils.ports_in_use.Row.name" title="Link to this definition"></a></dt>
+<dd><p>Alias for field number 7</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.ports_in_use.get_connections">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.ports_in_use.</span></span><span class="sig-name descname"><span class="pre">get_connections</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">sconn</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pconn</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/gen_utils/utils/ports_in_use.html#get_connections"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.ports_in_use.get_connections" title="Link to this definition"></a></dt>
+<dd><p>Return a list of (connection, pid) for every inet socket we can see.</p>
+<p>psutil.net_connections() lists the whole system in one call, but on
+macOS (and for some sockets on Linux) it needs root.  When it is
+refused, ask each process for its own sockets instead, skipping the
+processes we aren’t allowed to inspect.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.ports_in_use.proc_info">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.ports_in_use.</span></span><span class="sig-name descname"><span class="pre">proc_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/gen_utils/utils/ports_in_use.html#proc_info"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.ports_in_use.proc_info" title="Link to this definition"></a></dt>
+<dd><p>Return (user, name) for pid, or (‘’, ‘’) if it can’t be read.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.ports_in_use.make_rows">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.ports_in_use.</span></span><span class="sig-name descname"><span class="pre">make_rows</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conns</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">sconn</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pconn</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">listen</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#gen_utils.utils.ports_in_use.Row" title="gen_utils.utils.ports_in_use.Row"><span class="pre">Row</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/gen_utils/utils/ports_in_use.html#make_rows"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.ports_in_use.make_rows" title="Link to this definition"></a></dt>
+<dd><p>Turn (connection, pid) pairs into sorted, de-duplicated Rows.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.ports_in_use.format_table">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.ports_in_use.</span></span><span class="sig-name descname"><span class="pre">format_table</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rows</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#gen_utils.utils.ports_in_use.Row" title="gen_utils.utils.ports_in_use.Row"><span class="pre">Row</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/gen_utils/utils/ports_in_use.html#format_table"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.ports_in_use.format_table" title="Link to this definition"></a></dt>
+<dd><p>Return the rows as a column-aligned text table.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.ports_in_use.list_ports">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.ports_in_use.</span></span><span class="sig-name descname"><span class="pre">list_ports</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">listen</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#gen_utils.utils.ports_in_use.Row" title="gen_utils.utils.ports_in_use.Row"><span class="pre">Row</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/gen_utils/utils/ports_in_use.html#list_ports"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.ports_in_use.list_ports" title="Link to this definition"></a></dt>
+<dd><p>Print the table of sockets in use and return its rows.</p>
+<p>listen: show only listening TCP sockets and UDP sockets
+port: show only sockets whose local port is port</p>
+</dd></dl>
+
+</section>
+<section id="module-gen_utils.utils.ncdump">
+<span id="ncdump"></span><h2>ncdump<a class="headerlink" href="#module-gen_utils.utils.ncdump" title="Link to this heading"></a></h2>
+<p>Functions behind the <code class="docutils literal notranslate"><span class="pre">ncdump</span></code> command; see <a class="reference internal" href="commands.html"><span class="doc">Command-line tools</span></a> for its usage.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.ncdump.ncdump">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.ncdump.</span></span><span class="sig-name descname"><span class="pre">ncdump</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nc_fid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verb</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/gen_utils/utils/ncdump.html#ncdump"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.ncdump.ncdump" title="Link to this definition"></a></dt>
+<dd><p>ncdump outputs dimensions, variables and their attribute information.
+The information is similar to that of NCAR’s ncdump utility.
+ncdump requires a valid instance of Dataset.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>nc_fid</strong> (<em>netCDF4.Dataset</em>) – A netCDF4 dateset object</p></li>
+<li><p><strong>verb</strong> (<em>Boolean</em>) – whether or not nc_attrs, nc_dims, and nc_vars are printed</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>nc_attrs</strong> (<em>list</em>) – A Python list of the NetCDF file global attributes</p></li>
+<li><p><strong>nc_dims</strong> (<em>list</em>) – A Python list of the NetCDF file dimensions</p></li>
+<li><p><strong>nc_vars</strong> (<em>list</em>) – Names of the variables in each top-level group (or in the root
+group if the file has no groups)</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-gen_utils.utils.pdf2myst">
+<span id="pdf2myst"></span><h2>pdf2myst<a class="headerlink" href="#module-gen_utils.utils.pdf2myst" title="Link to this heading"></a></h2>
+<p>Functions behind the <code class="docutils literal notranslate"><span class="pre">pdf2myst</span></code> command; see <a class="reference internal" href="commands.html"><span class="doc">Command-line tools</span></a> for its usage.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.pdf2myst.parse_pages">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.pdf2myst.</span></span><span class="sig-name descname"><span class="pre">parse_pages</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/gen_utils/utils/pdf2myst.html#parse_pages"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.pdf2myst.parse_pages" title="Link to this definition"></a></dt>
+<dd><p>‘3-5,8’ -&gt; [2, 3, 4, 7]  (0-based).</p>
+</dd></dl>
+
+</section>
+<section id="module-gen_utils.utils.set_execution">
+<span id="set-execution"></span><h2>set_execution<a class="headerlink" href="#module-gen_utils.utils.set_execution" title="Link to this heading"></a></h2>
+<p>Functions behind the <code class="docutils literal notranslate"><span class="pre">set_execution</span></code> command; see <a class="reference internal" href="commands.html"><span class="doc">Command-line tools</span></a> for its usage.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.set_execution.split_frontmatter">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.set_execution.</span></span><span class="sig-name descname"><span class="pre">split_frontmatter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/gen_utils/utils/set_execution.html#split_frontmatter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.set_execution.split_frontmatter" title="Link to this definition"></a></dt>
+<dd><p>Return (frontmatter_dict, body). Raise ValueError if no frontmatter.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.set_execution.set_skip">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.set_execution.</span></span><span class="sig-name descname"><span class="pre">set_skip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">meta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">MutableMapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/gen_utils/utils/set_execution.html#set_skip"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.set_execution.set_skip" title="Link to this definition"></a></dt>
+<dd><p>Mutate meta so that execution is skipped (skip=True) or enabled. Return True if changed.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.set_execution.sync_ipynb">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.set_execution.</span></span><span class="sig-name descname"><span class="pre">sync_ipynb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">md_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dry_run</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/gen_utils/utils/set_execution.html#sync_ipynb"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.set_execution.sync_ipynb" title="Link to this definition"></a></dt>
+<dd><p>Regenerate the paired .ipynb from the .md, keeping existing outputs.</p>
+<p><code class="docutils literal notranslate"><span class="pre">jupytext</span> <span class="pre">--update</span></code> preserves notebook-level metadata already in the ipynb,
+so a stale <code class="docutils literal notranslate"><span class="pre">execute.skip</span></code> would survive; apply the same edit to the ipynb.</p>
+</dd></dl>
+
+</section>
+<section id="module-gen_utils.utils.sync_recipe_version">
+<span id="sync-recipe-version"></span><h2>sync_recipe_version<a class="headerlink" href="#module-gen_utils.utils.sync_recipe_version" title="Link to this heading"></a></h2>
+<p>Functions behind the <code class="docutils literal notranslate"><span class="pre">sync_recipe_version</span></code> command; see <a class="reference internal" href="commands.html"><span class="doc">Command-line tools</span></a> for its usage.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.sync_recipe_version.version_from_tag">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.sync_recipe_version.</span></span><span class="sig-name descname"><span class="pre">version_from_tag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/gen_utils/utils/sync_recipe_version.html#version_from_tag"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.sync_recipe_version.version_from_tag" title="Link to this definition"></a></dt>
+<dd><p>Return the version for a v* tag, e.g. ‘v0.3.1’ -&gt; ‘0.3.1’.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.sync_recipe_version.latest_tag">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.sync_recipe_version.</span></span><span class="sig-name descname"><span class="pre">latest_tag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cwd</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/gen_utils/utils/sync_recipe_version.html#latest_tag"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.sync_recipe_version.latest_tag" title="Link to this definition"></a></dt>
+<dd><p>Return the most recent v* tag reachable from HEAD.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.sync_recipe_version.find_version_line">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.sync_recipe_version.</span></span><span class="sig-name descname"><span class="pre">find_version_line</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lines</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference internal" href="_modules/gen_utils/utils/sync_recipe_version.html#find_version_line"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.sync_recipe_version.find_version_line" title="Link to this definition"></a></dt>
+<dd><p>Return the index of the version line in the context: block.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.sync_recipe_version.set_recipe_version">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.sync_recipe_version.</span></span><span class="sig-name descname"><span class="pre">set_recipe_version</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/gen_utils/utils/sync_recipe_version.html#set_recipe_version"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.sync_recipe_version.set_recipe_version" title="Link to this definition"></a></dt>
+<dd><p>Return text with the context version replaced by version.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="commands.html" class="btn btn-neutral float-left" title="Command-line tools" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Phil Austin.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

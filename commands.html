@@ -1,0 +1,434 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Command-line tools &mdash; gen_utils</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=00252e5b"></script>
+      <script src="_static/doctools.js?v=9a2dae69"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Full module listing" href="full_listing.html" />
+    <link rel="prev" title="gen_utils" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            gen_utils
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Command-line tools</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#killprocs">killprocs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#killjobs">killjobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ports-in-use">ports_in_use</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pyncdump">pyncdump</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pdf2myst">pdf2myst</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#set-execution">set_execution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sync-recipe-version">sync_recipe_version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="full_listing.html">Full module listing</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">gen_utils</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Command-line tools</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/commands.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="command-line-tools">
+<h1>Command-line tools<a class="headerlink" href="#command-line-tools" title="Link to this heading"></a></h1>
+<p>These commands are installed with gen_utils. Run any of them with <code class="docutils literal notranslate"><span class="pre">--help</span></code>
+to see the same text in a terminal.</p>
+<section id="killprocs">
+<h2>killprocs<a class="headerlink" href="#killprocs" title="Link to this heading"></a></h2>
+<p>Terminate every process whose command line contains SNIP.</p>
+<p>SNIP is matched as a plain substring against the full command line
+(program plus arguments, joined with spaces), so it can match a script
+name or an argument as well as the program itself.  Each match is sent
+SIGTERM; anything still running after 3 seconds is sent SIGKILL.</p>
+<p>On Windows, matching ignores case and treats forward and back slashes
+as the same, and
+there is no gentle SIGTERM: each match is stopped immediately (psutil’s
+terminate() and kill() both call TerminateProcess).</p>
+<p>Processes whose command line contains “killprocs” or “elpy” are never
+touched, and processes you are not allowed to inspect are skipped.</p>
+<div class="line-block">
+<div class="line">Examples:</div>
+<div class="line-block">
+<div class="line">killprocs jupyter       # stop all jupyter servers and kernels</div>
+<div class="line">killprocs my_model.py   # stop runs of a particular script</div>
+<div class="line">killprocs python        # stop every python process (careful!)</div>
+</div>
+</div>
+<p class="rubric">Usage</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>killprocs<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>SNIP
+</pre></div>
+</div>
+<p class="rubric">Arguments</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-killprocs-arg-SNIP">
+<span class="sig-name descname"><span class="pre">SNIP</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-killprocs-arg-SNIP" title="Link to this definition"></a></dt>
+<dd><p>Required argument</p>
+</dd></dl>
+
+</section>
+<section id="killjobs">
+<h2>killjobs<a class="headerlink" href="#killjobs" title="Link to this heading"></a></h2>
+<p>Terminate every process whose executable path contains SNIP.</p>
+<p>Unlike killprocs, SNIP is matched only against the full path of the
+running executable (e.g. /Users/me/miniforge3/bin/python3.12), not
+against its arguments.  That makes it handy for stopping everything
+launched from one installation or environment.  Each match is sent
+SIGTERM; anything still running after 3 seconds is sent SIGKILL.</p>
+<p>On Windows, matching ignores case and treats forward and back slashes
+as the same, and
+there is no gentle SIGTERM: each match is stopped immediately (psutil’s
+terminate() and kill() both call TerminateProcess).</p>
+<p>Processes whose command line contains “killjobs” or “elpy” are never
+touched, and processes you are not allowed to inspect are skipped.</p>
+<div class="line-block">
+<div class="line">Examples:</div>
+<div class="line-block">
+<div class="line">killjobs miniforge3     # stop everything run from ~/miniforge3</div>
+<div class="line">killjobs envs/work      # stop everything run from the “work” env</div>
+<div class="line-block">
+<div class="line"># (a back slash also works on Windows)</div>
+</div>
+</div>
+</div>
+<p class="rubric">Usage</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>killjobs<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>SNIP
+</pre></div>
+</div>
+<p class="rubric">Arguments</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-killjobs-arg-SNIP">
+<span class="sig-name descname"><span class="pre">SNIP</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-killjobs-arg-SNIP" title="Link to this definition"></a></dt>
+<dd><p>Required argument</p>
+</dd></dl>
+
+</section>
+<section id="ports-in-use">
+<h2>ports_in_use<a class="headerlink" href="#ports-in-use" title="Link to this heading"></a></h2>
+<p>List the network ports currently in use and the program using each one.</p>
+<p>Shows every TCP and UDP socket (IPv4 and IPv6) with its local port and
+address, the remote end if connected, the TCP state, and the PID, user
+and name of the process that owns it.</p>
+<p>Without admin rights you may only see your own processes (on macOS,
+sockets of other users’ processes are hidden).  Run it with sudo, or
+from an administrator prompt on Windows, to see everything.</p>
+<div class="line-block">
+<div class="line">Examples:</div>
+<div class="line-block">
+<div class="line">ports_in_use                # every TCP/UDP socket</div>
+<div class="line">ports_in_use –listen       # only listening TCP ports and UDP sockets</div>
+<div class="line">ports_in_use –port 8888    # who is using port 8888?</div>
+<div class="line">sudo ports_in_use –listen  # include system services</div>
+</div>
+</div>
+<p class="rubric">Usage</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ports_in_use<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</pre></div>
+</div>
+<p class="rubric">Options</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-ports_in_use-listen">
+<span class="sig-name descname"><span class="pre">--listen</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-ports_in_use-listen" title="Link to this definition"></a></dt>
+<dd><p>Show only listening TCP sockets and UDP sockets.</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-ports_in_use-port">
+<span class="sig-name descname"><span class="pre">--port</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;port&gt;</span></span><a class="headerlink" href="#cmdoption-ports_in_use-port" title="Link to this definition"></a></dt>
+<dd><p>Show only sockets whose local port is PORT.</p>
+</dd></dl>
+
+</section>
+<section id="pyncdump">
+<h2>pyncdump<a class="headerlink" href="#pyncdump" title="Link to this heading"></a></h2>
+<p>Print the metadata of a netCDF file: global attributes, dimensions
+(with sizes) and variables (with dimensions, sizes, types and
+attributes), similar to “ncdump -h”.  No data values are printed.</p>
+<p>If the file has groups, variables are listed for each top-level group;
+otherwise they are listed for the root group.</p>
+<div class="line-block">
+<div class="line">Adapted from:</div>
+<div class="line-block">
+<div class="line"><a class="reference external" href="http://schubert.atmos.colostate.edu/~cslocum/netcdf_example.html">http://schubert.atmos.colostate.edu/~cslocum/netcdf_example.html</a></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">Examples:</div>
+<div class="line-block">
+<div class="line">pyncdump data/era5_2020.nc</div>
+<div class="line">pyncdump output.nc | less</div>
+</div>
+</div>
+<p class="rubric">Usage</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pyncdump<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>NCFILE
+</pre></div>
+</div>
+<p class="rubric">Arguments</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pyncdump-arg-NCFILE">
+<span class="sig-name descname"><span class="pre">NCFILE</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-pyncdump-arg-NCFILE" title="Link to this definition"></a></dt>
+<dd><p>Required argument</p>
+</dd></dl>
+
+</section>
+<section id="pdf2myst">
+<h2>pdf2myst<a class="headerlink" href="#pdf2myst" title="Link to this heading"></a></h2>
+<p>Convert one or more PDF pages to MyST markdown.</p>
+<div class="line-block">
+<div class="line">Backends (both open source):</div>
+<div class="line-block">
+<div class="line">pymupdf  – pymupdf4llm: fast, no ML models, good for text/tables.</div>
+<div class="line-block">
+<div class="line">Equations come out as images/plain text (no LaTeX).</div>
+</div>
+<div class="line">marker   – marker-pdf: ML-based layout + OCR, converts equations to LaTeX.</div>
+<div class="line-block">
+<div class="line">Much slower and pulls in torch, but the right choice for</div>
+<div class="line">equation-heavy notes.</div>
+</div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">The backends are not on conda-forge; install them with pip:</div>
+<div class="line-block">
+<div class="line">pip install pymupdf4llm          # pymupdf backend</div>
+<div class="line">pip install marker-pdf           # marker backend</div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">Usage:</div>
+<div class="line-block">
+<div class="line">pdf2myst notes.pdf –pages 3 -o pages/notes_p3.md</div>
+<div class="line">pdf2myst notes.pdf –pages 3-5,8 –backend marker -o out.md</div>
+</div>
+</div>
+<p>Pages are 1-based, as printed in a PDF viewer.</p>
+<p class="rubric">Usage</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pdf2myst<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>PDF
+</pre></div>
+</div>
+<p class="rubric">Options</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pdf2myst-pages">
+<span class="sig-name descname"><span class="pre">--pages</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;pages&gt;</span></span><a class="headerlink" href="#cmdoption-pdf2myst-pages" title="Link to this definition"></a></dt>
+<dd><p><strong>Required</strong> 1-based pages, e.g. ‘3’ or ‘3-5,8’</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pdf2myst-o">
+<span id="cmdoption-pdf2myst-output"></span><span class="sig-name descname"><span class="pre">-o</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--output</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;output&gt;</span></span><a class="headerlink" href="#cmdoption-pdf2myst-o" title="Link to this definition"></a></dt>
+<dd><p>output .md (default: &lt;pdf&gt;_p&lt;pages&gt;.md)</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pdf2myst-backend">
+<span class="sig-name descname"><span class="pre">--backend</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;backend&gt;</span></span><a class="headerlink" href="#cmdoption-pdf2myst-backend" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Default<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">'pymupdf'</span></code></p>
+</dd>
+<dt class="field-even">Options<span class="colon">:</span></dt>
+<dd class="field-even"><p>pymupdf | marker</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pdf2myst-title">
+<span class="sig-name descname"><span class="pre">--title</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;title&gt;</span></span><a class="headerlink" href="#cmdoption-pdf2myst-title" title="Link to this definition"></a></dt>
+<dd><p>title for the MyST frontmatter</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pdf2myst-img-dir">
+<span class="sig-name descname"><span class="pre">--img-dir</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;img_dir&gt;</span></span><a class="headerlink" href="#cmdoption-pdf2myst-img-dir" title="Link to this definition"></a></dt>
+<dd><p>where to write images (default: &lt;output&gt;_images/)</p>
+</dd></dl>
+
+<p class="rubric">Arguments</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pdf2myst-arg-PDF">
+<span class="sig-name descname"><span class="pre">PDF</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-pdf2myst-arg-PDF" title="Link to this definition"></a></dt>
+<dd><p>Required argument</p>
+</dd></dl>
+
+</section>
+<section id="set-execution">
+<h2>set_execution<a class="headerlink" href="#set-execution" title="Link to this heading"></a></h2>
+<p>Turn MyST notebook execution on/off for jupytext-paired MyST markdown files,
+then sync the paired .ipynb files.</p>
+<p>Execution is controlled by the page frontmatter key <code class="docutils literal notranslate"><span class="pre">execute.skip</span></code> (mystmd).
+Jupytext copies the md frontmatter into the notebook’s top-level metadata, which
+is where mystmd looks when building from the .ipynb files.</p>
+<div class="line-block">
+<div class="line">Usage:</div>
+<div class="line-block">
+<div class="line">set_execution off courseware/*.md      # add execute: {skip: true}</div>
+<div class="line">set_execution on  courseware/clouds.md # remove execute.skip</div>
+<div class="line">set_execution status courseware/*.md   # report current state</div>
+<div class="line">set_execution off courseware/a.ipynb   # .ipynb paths are mapped to .md</div>
+</div>
+</div>
+<p class="rubric">Usage</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>set_execution<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>on<span class="p">|</span>off<span class="p">|</span>status<span class="o">}</span><span class="w"> </span>FILES...
+</pre></div>
+</div>
+<p class="rubric">Options</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-set_execution-dry-run">
+<span class="sig-name descname"><span class="pre">--dry-run</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-set_execution-dry-run" title="Link to this definition"></a></dt>
+<dd><p>Show changes without writing.</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-set_execution-no-sync">
+<span class="sig-name descname"><span class="pre">--no-sync</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-set_execution-no-sync" title="Link to this definition"></a></dt>
+<dd><p>Don’t update the paired .ipynb files.</p>
+</dd></dl>
+
+<p class="rubric">Arguments</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-set_execution-arg-ACTION">
+<span class="sig-name descname"><span class="pre">ACTION</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-set_execution-arg-ACTION" title="Link to this definition"></a></dt>
+<dd><p>Required argument</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-set_execution-arg-FILES">
+<span class="sig-name descname"><span class="pre">FILES</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-set_execution-arg-FILES" title="Link to this definition"></a></dt>
+<dd><p>Required argument(s)</p>
+</dd></dl>
+
+</section>
+<section id="sync-recipe-version">
+<h2>sync_recipe_version<a class="headerlink" href="#sync-recipe-version" title="Link to this heading"></a></h2>
+<p>Keep the version in a rattler-build recipe.yaml in step with a git v* tag.</p>
+<p>Rewrites the <code class="docutils literal notranslate"><span class="pre">version:</span></code> entry in the recipe’s <code class="docutils literal notranslate"><span class="pre">context:</span></code> block, leaving
+the rest of the file (comments, quoting, layout) untouched.  By default the
+version comes from the most recent v* tag reachable from HEAD; use –tag to
+set it before you create the tag.</p>
+<div class="line-block">
+<div class="line">Usage:</div>
+<div class="line-block">
+<div class="line">sync_recipe_version                  # use latest v* tag on this branch</div>
+<div class="line">sync_recipe_version –tag v0.4.0     # set 0.4.0, then commit and tag</div>
+<div class="line">sync_recipe_version –check          # exit 1 if recipe and tag differ</div>
+<div class="line">sync_recipe_version –recipe path/to/recipe.yaml</div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">Release workflow:</div>
+<div class="line-block">
+<div class="line">sync_recipe_version –tag v0.4.0</div>
+<div class="line">git commit -am “Set recipe version to 0.4.0”</div>
+<div class="line">git tag v0.4.0 &amp;&amp; git push origin main v0.4.0</div>
+</div>
+</div>
+<p class="rubric">Usage</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sync_recipe_version<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</pre></div>
+</div>
+<p class="rubric">Options</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-sync_recipe_version-tag">
+<span class="sig-name descname"><span class="pre">--tag</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;tag&gt;</span></span><a class="headerlink" href="#cmdoption-sync_recipe_version-tag" title="Link to this definition"></a></dt>
+<dd><p>Tag to take the version from (default: latest v* tag on HEAD).</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-sync_recipe_version-recipe">
+<span class="sig-name descname"><span class="pre">--recipe</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;recipe&gt;</span></span><a class="headerlink" href="#cmdoption-sync_recipe_version-recipe" title="Link to this definition"></a></dt>
+<dd><p>Recipe to update (default: recipe/recipe.yaml in the git repo root).</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-sync_recipe_version-check">
+<span class="sig-name descname"><span class="pre">--check</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-sync_recipe_version-check" title="Link to this definition"></a></dt>
+<dd><p>Don’t write; exit 1 if the versions differ.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="gen_utils" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="full_listing.html" class="btn btn-neutral float-right" title="Full module listing" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Phil Austin.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
