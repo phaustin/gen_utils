@@ -6,3 +6,4 @@
 src/gen_utils/_version.py
 output/
 .ruff_cache/
+/_build/

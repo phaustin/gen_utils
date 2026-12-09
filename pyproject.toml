@@ -26,6 +26,12 @@ dependencies = [
 # pdf2myst backends; neither is on conda-forge
 pdf = ["pymupdf4llm"]
 marker = ["marker-pdf"]
+# installed by Read the Docs (see .readthedocs.yaml)
+docs = [
+  "sphinx>=7.4,<8",
+  "myst-parser>=3.0,<4",
+  "sphinx-rtd-theme",
+]
 
 
 [project.scripts]
@@ -65,6 +71,9 @@ rattler-build = "*"
 setuptools_scm = ">=10.3.4,<11"
 anaconda-auth = ">=0.15.3,<0.16"
 pyright = ">=1.1.414,<2"
+sphinx = ">=7.4.7,<8"
+sphinx-rtd-theme = ">=3.1.0,<4"
+myst-parser = ">=3.0.1,<4"
 
 [tool.pixi.tasks]
 build-conda = "rm -rf output && rattler-build build --recipe recipe/recipe.yaml --output-dir output"
