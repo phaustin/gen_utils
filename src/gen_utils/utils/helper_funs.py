@@ -1,7 +1,5 @@
 import os
-from collections import namedtuple
-from collections.abc import Callable, Mapping
-from typing import Any
+from collections.abc import Callable
 
 import numpy as np
 import numpy.typing as npt
@@ -62,30 +60,6 @@ def test_scalar(*args: object) -> bool:
     for item in args:
         isscalar = isscalar & np.isscalar(item)
     return isscalar
-
-
-def make_tuple(in_dict: Mapping[str, Any], tupname: str = "values") -> Any:
-    """
-    make a named tuple from a dictionary
-
-    Parameters
-    ==========
-
-    in_dict: dictionary
-         Any python object with key/value pairs
-
-    tupname: string
-         optional name for the new namedtuple type
-
-    Returns
-    =======
-
-    the_tup: namedtuple
-          named tuple with keys as attributes
-    """
-    the_tup = namedtuple(tupname, in_dict.keys())
-    the_tup = the_tup(**in_dict)
-    return the_tup
 
 
 def find_centers(x: npt.NDArray[np.float64]) -> npt.NDArray[np.float64]:

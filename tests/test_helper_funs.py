@@ -15,11 +15,6 @@ def test_scalar_check():
     assert not hf.test_scalar(1, np.array([1, 2]))
 
 
-def test_make_tuple():
-    tup = hf.make_tuple({"a": 1, "b": 2})
-    assert tup.a == 1 and tup.b == 2
-
-
 def test_find_centers():
     edges = np.array([0.0, 1.0, 2.0, 4.0])
     np.testing.assert_allclose(hf.find_centers(edges), [0.5, 1.5, 3.0])

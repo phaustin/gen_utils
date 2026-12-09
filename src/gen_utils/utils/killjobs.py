@@ -23,11 +23,12 @@ Examples:
 
 import argparse
 import textwrap
+from types import SimpleNamespace
 from typing import Any
 
 import psutil
 
-from .helper_funs import make_tuple, match_key
+from .helper_funs import match_key
 
 
 def on_terminate(proc: psutil.Process) -> None:
@@ -51,14 +52,15 @@ def main(args: list[str] | None = None) -> None:
     """
     parser = make_parser()
     opts = parser.parse_args(args)
-    keepit: dict[int, Any] = {}
-    keys = ["time", "name", "cmdline", "proc"]
+    keepit: dict[int, SimpleNamespace] = {}
     for proc in psutil.process_iter():
         try:
-            the_dict = dict(
-                zip(keys, (proc.create_time(), proc.exe(), proc.cmdline(), proc))
+            keepit[proc.pid] = SimpleNamespace(
+                time=proc.create_time(),
+                name=proc.exe(),
+                cmdline=proc.cmdline(),
+                proc=proc,
             )
-            keepit[proc.pid] = make_tuple(the_dict)
         except (
             psutil.ZombieProcess,
             psutil.AccessDenied,
