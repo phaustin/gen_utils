@@ -8,9 +8,8 @@ against its arguments.  That makes it handy for stopping everything
 launched from one installation or environment.  Each match is sent
 SIGTERM; anything still running after 3 seconds is sent SIGKILL.
 
-On Windows, matching ignores case and treats forward and back slashes
-as the same, and
-there is no gentle SIGTERM: each match is stopped immediately (psutil's
+Matching ignores case on every platform.  On Windows, forward and back
+slashes also count as the same, and there is no gentle SIGTERM: each match is stopped immediately (psutil's
 terminate() and kill() both call TerminateProcess).
 
 Processes whose command line contains "killjobs" or "elpy" are never

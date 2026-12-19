@@ -79,10 +79,18 @@ def test_match_key_windows_rules(monkeypatch):
     assert key("envs/work") in key(r"C:\Users\Me\Miniforge3\ENVS\Work\python.exe")
 
 
+def test_match_key_ignores_case_everywhere(monkeypatch):
+    # run the Linux/macOS normalisation on any platform
+    monkeypatch.setattr(helper_funs.os.path, "normcase", lambda s: s)
+    key = helper_funs.match_key
+    assert key("Jupyter") == key("JUPYTER") == "jupyter"
+    assert key("Miniforge3/ENVS") in key("/Users/me/miniforge3/envs/work/bin/python")
+    assert key("a/b") != key("a\\b")  # slashes stay distinct off Windows
+
+
 def test_killjobs_kills_matching_process(tmp_path_factory, capsys):
     proc, snip = start_sleeper(tmp_path_factory)
-    if WINDOWS:
-        snip = snip.upper()  # matching is case-insensitive on Windows
+    snip = snip.upper()  # matching ignores case on every platform
     try:
         assert proc.poll() is None  # still running before killjobs
         killjobs.kill_by_exe(snip)
@@ -125,7 +133,7 @@ def test_killprocs_kills_by_command_line(capsys):
             except psutil.Error:
                 pass
             time.sleep(0.05)
-        snip = token.upper() if WINDOWS else token
+        snip = token.upper()  # matching ignores case on every platform
         killprocs.kill_by_cmdline(snip)
         out = capsys.readouterr().out
         assert "terminating:" in out and token in out
@@ -139,7 +147,7 @@ def test_killprocs_kills_by_command_line(capsys):
 def test_killjobs_cli(tmp_path_factory):
     proc, snip = start_sleeper(tmp_path_factory)
     try:
-        result = CliRunner().invoke(killjobs.main, [snip])
+        result = CliRunner().invoke(killjobs.main, [snip.title()])
         assert result.exit_code == 0, result.output
         assert_stopped(proc, result.output)
     finally:

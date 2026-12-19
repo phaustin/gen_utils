@@ -83,7 +83,9 @@ killjobs envs/work      # stop everything run from the "work" env
 - Processes you aren't allowed to inspect (for example, other users'
   processes) are skipped, as are processes that exit before they can be
   stopped.
-- **On Windows**, matching ignores case and treats `/` and `\` as the same
+- Matching ignores case on every platform (`killprocs Jupyter` stops
+  `jupyter`).
+- **On Windows**, matching also treats `/` and `\` as the same
   (`envs\work` and `ENVS/Work` both work). There is no gentle SIGTERM:
   each match is stopped immediately, because psutil's `terminate()` and
   `kill()` both call `TerminateProcess`.

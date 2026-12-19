@@ -8,11 +8,11 @@ import numpy.typing as npt
 def match_key(text: str) -> str:
     """Normalise text for the substring matching done by killprocs/killjobs.
 
-    On Windows, file names are case-insensitive and accept / or \\, so
-    lower-case the text and turn / into \\ (os.path.normcase).  On Linux
-    and macOS the text is returned unchanged.
+    Matching ignores case on every platform, so the text is case-folded.
+    On Windows, file names also accept / or \\, so / is turned into \\
+    (os.path.normcase).
     """
-    return os.path.normcase(text)
+    return os.path.normcase(text).casefold()
 
 
 def formatvar(fmtstring: str = "{:5.2f}") -> Callable[[float], str]:
