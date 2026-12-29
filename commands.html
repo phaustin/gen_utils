@@ -13,7 +13,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=00252e5b"></script>
+      <script src="_static/documentation_options.js?v=5cdb5245"></script>
       <script src="_static/doctools.js?v=9a2dae69"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
@@ -47,6 +47,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#killprocs">killprocs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#killjobs">killjobs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#ports-in-use">ports_in_use</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#anaconda-packages">anaconda_packages</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pyncdump">pyncdump</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pdf2myst">pdf2myst</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#set-execution">set_execution</a></li>
@@ -91,9 +92,8 @@ to see the same text in a terminal.</p>
 (program plus arguments, joined with spaces), so it can match a script
 name or an argument as well as the program itself.  Each match is sent
 SIGTERM; anything still running after 3 seconds is sent SIGKILL.</p>
-<p>On Windows, matching ignores case and treats forward and back slashes
-as the same, and
-there is no gentle SIGTERM: each match is stopped immediately (psutil’s
+<p>Matching ignores case on every platform.  On Windows, forward and back
+slashes also count as the same, and there is no gentle SIGTERM: each match is stopped immediately (psutil’s
 terminate() and kill() both call TerminateProcess).</p>
 <p>Processes whose command line contains “killprocs” or “elpy” are never
 touched, and processes you are not allowed to inspect are skipped.</p>
@@ -125,9 +125,8 @@ running executable (e.g. /Users/me/miniforge3/bin/python3.12), not
 against its arguments.  That makes it handy for stopping everything
 launched from one installation or environment.  Each match is sent
 SIGTERM; anything still running after 3 seconds is sent SIGKILL.</p>
-<p>On Windows, matching ignores case and treats forward and back slashes
-as the same, and
-there is no gentle SIGTERM: each match is stopped immediately (psutil’s
+<p>Matching ignores case on every platform.  On Windows, forward and back
+slashes also count as the same, and there is no gentle SIGTERM: each match is stopped immediately (psutil’s
 terminate() and kill() both call TerminateProcess).</p>
 <p>Processes whose command line contains “killjobs” or “elpy” are never
 touched, and processes you are not allowed to inspect are skipped.</p>
@@ -186,6 +185,35 @@ from an administrator prompt on Windows, to see everything.</p>
 <dt class="sig sig-object std" id="cmdoption-ports_in_use-port">
 <span class="sig-name descname"><span class="pre">--port</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;port&gt;</span></span><a class="headerlink" href="#cmdoption-ports_in_use-port" title="Link to this definition"></a></dt>
 <dd><p>Show only sockets whose local port is PORT.</p>
+</dd></dl>
+
+</section>
+<section id="anaconda-packages">
+<h2>anaconda_packages<a class="headerlink" href="#anaconda-packages" title="Link to this heading"></a></h2>
+<p>List all the packages an anaconda.org account owns.</p>
+<p>Shows the name, latest version, access (public or private), type,
+platforms and summary of every package owned by OWNER (default:
+eoas_ubc).</p>
+<p>The lookup is done by the Anaconda command line program, “ana” or
+“anaconda” (from anaconda-client), using the account it is already
+logged in to.  Private packages are listed only if that account can see
+them: check it with “ana whoami”.</p>
+<div class="line-block">
+<div class="line">Examples:</div>
+<div class="line-block">
+<div class="line">anaconda_packages            # everything owned by eoas_ubc</div>
+<div class="line">anaconda_packages phaustin   # another account’s packages</div>
+</div>
+</div>
+<p class="rubric">Usage</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>anaconda_packages<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">[</span>OWNER<span class="o">]</span>
+</pre></div>
+</div>
+<p class="rubric">Arguments</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-anaconda_packages-arg-OWNER">
+<span class="sig-name descname"><span class="pre">OWNER</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-anaconda_packages-arg-OWNER" title="Link to this definition"></a></dt>
+<dd><p>Optional argument</p>
 </dd></dl>
 
 </section>

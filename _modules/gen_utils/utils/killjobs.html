@@ -12,7 +12,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=00252e5b"></script>
+      <script src="../../../_static/documentation_options.js?v=5cdb5245"></script>
       <script src="../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -79,9 +79,8 @@
 <span class="sd">launched from one installation or environment.  Each match is sent</span>
 <span class="sd">SIGTERM; anything still running after 3 seconds is sent SIGKILL.</span>
 
-<span class="sd">On Windows, matching ignores case and treats forward and back slashes</span>
-<span class="sd">as the same, and</span>
-<span class="sd">there is no gentle SIGTERM: each match is stopped immediately (psutil's</span>
+<span class="sd">Matching ignores case on every platform.  On Windows, forward and back</span>
+<span class="sd">slashes also count as the same, and there is no gentle SIGTERM: each match is stopped immediately (psutil's</span>
 <span class="sd">terminate() and kill() both call TerminateProcess).</span>
 
 <span class="sd">Processes whose command line contains "killjobs" or "elpy" are never</span>

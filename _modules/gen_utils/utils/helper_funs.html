@@ -12,7 +12,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=00252e5b"></script>
+      <script src="../../../_static/documentation_options.js?v=5cdb5245"></script>
       <script src="../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -81,11 +81,11 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">match_key</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Normalise text for the substring matching done by killprocs/killjobs.</span>
 
-<span class="sd">    On Windows, file names are case-insensitive and accept / or \\, so</span>
-<span class="sd">    lower-case the text and turn / into \\ (os.path.normcase).  On Linux</span>
-<span class="sd">    and macOS the text is returned unchanged.</span>
+<span class="sd">    Matching ignores case on every platform, so the text is case-folded.</span>
+<span class="sd">    On Windows, file names also accept / or \\, so / is turned into \\</span>
+<span class="sd">    (os.path.normcase).</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">normcase</span><span class="p">(</span><span class="n">text</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">normcase</span><span class="p">(</span><span class="n">text</span><span class="p">)</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span></div>
 
 
 

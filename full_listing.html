@@ -13,7 +13,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=00252e5b"></script>
+      <script src="_static/documentation_options.js?v=5cdb5245"></script>
       <script src="_static/doctools.js?v=9a2dae69"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
@@ -79,6 +79,22 @@
 <li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.ports_in_use.list_ports"><code class="docutils literal notranslate"><span class="pre">list_ports()</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="#module-gen_utils.utils.anaconda_packages">anaconda_packages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.anaconda_packages.Package"><code class="docutils literal notranslate"><span class="pre">Package</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#gen_utils.utils.anaconda_packages.Package.name"><code class="docutils literal notranslate"><span class="pre">Package.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gen_utils.utils.anaconda_packages.Package.version"><code class="docutils literal notranslate"><span class="pre">Package.version</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gen_utils.utils.anaconda_packages.Package.access"><code class="docutils literal notranslate"><span class="pre">Package.access</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gen_utils.utils.anaconda_packages.Package.types"><code class="docutils literal notranslate"><span class="pre">Package.types</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gen_utils.utils.anaconda_packages.Package.platforms"><code class="docutils literal notranslate"><span class="pre">Package.platforms</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gen_utils.utils.anaconda_packages.Package.summary"><code class="docutils literal notranslate"><span class="pre">Package.summary</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.anaconda_packages.run_show"><code class="docutils literal notranslate"><span class="pre">run_show()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.anaconda_packages.parse_show"><code class="docutils literal notranslate"><span class="pre">parse_show()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.anaconda_packages.format_table"><code class="docutils literal notranslate"><span class="pre">format_table()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.anaconda_packages.list_packages"><code class="docutils literal notranslate"><span class="pre">list_packages()</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#module-gen_utils.utils.ncdump">ncdump</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#gen_utils.utils.ncdump.ncdump"><code class="docutils literal notranslate"><span class="pre">ncdump()</span></code></a></li>
 </ul>
@@ -136,9 +152,8 @@
 <dt class="sig sig-object py" id="gen_utils.utils.helper_funs.match_key">
 <span class="sig-prename descclassname"><span class="pre">gen_utils.utils.helper_funs.</span></span><span class="sig-name descname"><span class="pre">match_key</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/gen_utils/utils/helper_funs.html#match_key"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.helper_funs.match_key" title="Link to this definition"></a></dt>
 <dd><p>Normalise text for the substring matching done by killprocs/killjobs.</p>
-<p>On Windows, file names are case-insensitive and accept / or , so
-lower-case the text and turn / into (os.path.normcase).  On Linux
-and macOS the text is returned unchanged.</p>
+<p>Matching ignores case on every platform, so the text is case-folded.
+On Windows, file names also accept / or , so / is turned into (os.path.normcase).</p>
 </dd></dl>
 
 <dl class="py function">
@@ -323,6 +338,77 @@ processes we aren’t allowed to inspect.</p>
 <dd><p>Print the table of sockets in use and return its rows.</p>
 <p>listen: show only listening TCP sockets and UDP sockets
 port: show only sockets whose local port is port</p>
+</dd></dl>
+
+</section>
+<section id="module-gen_utils.utils.anaconda_packages">
+<span id="anaconda-packages"></span><h2>anaconda_packages<a class="headerlink" href="#module-gen_utils.utils.anaconda_packages" title="Link to this heading"></a></h2>
+<p>Functions behind the <code class="docutils literal notranslate"><span class="pre">anaconda_packages</span></code> command; see <a class="reference internal" href="commands.html"><span class="doc">Command-line tools</span></a> for its usage.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="gen_utils.utils.anaconda_packages.Package">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">gen_utils.utils.anaconda_packages.</span></span><span class="sig-name descname"><span class="pre">Package</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">access</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">types</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">platforms</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">summary</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/gen_utils/utils/anaconda_packages.html#Package"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.anaconda_packages.Package" title="Link to this definition"></a></dt>
+<dd><dl class="py attribute">
+<dt class="sig sig-object py" id="gen_utils.utils.anaconda_packages.Package.name">
+<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#gen_utils.utils.anaconda_packages.Package.name" title="Link to this definition"></a></dt>
+<dd><p>Alias for field number 0</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gen_utils.utils.anaconda_packages.Package.version">
+<span class="sig-name descname"><span class="pre">version</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#gen_utils.utils.anaconda_packages.Package.version" title="Link to this definition"></a></dt>
+<dd><p>Alias for field number 1</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gen_utils.utils.anaconda_packages.Package.access">
+<span class="sig-name descname"><span class="pre">access</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#gen_utils.utils.anaconda_packages.Package.access" title="Link to this definition"></a></dt>
+<dd><p>Alias for field number 2</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gen_utils.utils.anaconda_packages.Package.types">
+<span class="sig-name descname"><span class="pre">types</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#gen_utils.utils.anaconda_packages.Package.types" title="Link to this definition"></a></dt>
+<dd><p>Alias for field number 3</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gen_utils.utils.anaconda_packages.Package.platforms">
+<span class="sig-name descname"><span class="pre">platforms</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#gen_utils.utils.anaconda_packages.Package.platforms" title="Link to this definition"></a></dt>
+<dd><p>Alias for field number 4</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gen_utils.utils.anaconda_packages.Package.summary">
+<span class="sig-name descname"><span class="pre">summary</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#gen_utils.utils.anaconda_packages.Package.summary" title="Link to this definition"></a></dt>
+<dd><p>Alias for field number 5</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.anaconda_packages.run_show">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.anaconda_packages.</span></span><span class="sig-name descname"><span class="pre">run_show</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">owner</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/gen_utils/utils/anaconda_packages.html#run_show"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.anaconda_packages.run_show" title="Link to this definition"></a></dt>
+<dd><p>Return the output of “ana org show OWNER” (or “anaconda org show OWNER”).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.anaconda_packages.parse_show">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.anaconda_packages.</span></span><span class="sig-name descname"><span class="pre">parse_show</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">owner</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#gen_utils.utils.anaconda_packages.Package" title="gen_utils.utils.anaconda_packages.Package"><span class="pre">Package</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/gen_utils/utils/anaconda_packages.html#parse_show"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.anaconda_packages.parse_show" title="Link to this definition"></a></dt>
+<dd><p>Return the packages in the output of “ana org show OWNER”, sorted by name.</p>
+<p>Each package is a line of “|” separated columns starting with
+owner/name, followed by a “   : summary” line if it has a summary.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.anaconda_packages.format_table">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.anaconda_packages.</span></span><span class="sig-name descname"><span class="pre">format_table</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">packages</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#gen_utils.utils.anaconda_packages.Package" title="gen_utils.utils.anaconda_packages.Package"><span class="pre">Package</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/gen_utils/utils/anaconda_packages.html#format_table"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.anaconda_packages.format_table" title="Link to this definition"></a></dt>
+<dd><p>Return the packages as a column-aligned text table.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gen_utils.utils.anaconda_packages.list_packages">
+<span class="sig-prename descclassname"><span class="pre">gen_utils.utils.anaconda_packages.</span></span><span class="sig-name descname"><span class="pre">list_packages</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">owner</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'eoas_ubc'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#gen_utils.utils.anaconda_packages.Package" title="gen_utils.utils.anaconda_packages.Package"><span class="pre">Package</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/gen_utils/utils/anaconda_packages.html#list_packages"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gen_utils.utils.anaconda_packages.list_packages" title="Link to this definition"></a></dt>
+<dd><p>Print the table of packages owned by owner and return its rows.</p>
 </dd></dl>
 
 </section>

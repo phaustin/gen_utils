@@ -28,6 +28,13 @@
    :members:
 ```
 
+## anaconda_packages
+
+```{eval-rst}
+.. automodule:: gen_utils.utils.anaconda_packages
+   :members:
+```
+
 ## ncdump
 
 ```{eval-rst}
