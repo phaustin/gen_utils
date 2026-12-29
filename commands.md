@@ -19,6 +19,11 @@ to see the same text in a terminal.
 ```
 
 ```{eval-rst}
+.. click:: gen_utils.utils.anaconda_packages:main
+   :prog: anaconda_packages
+```
+
+```{eval-rst}
 .. click:: gen_utils.utils.ncdump:main
    :prog: pyncdump
 ```

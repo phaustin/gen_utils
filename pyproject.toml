@@ -43,6 +43,7 @@ set_execution = "gen_utils.utils.set_execution:main"
 sync_recipe_version = "gen_utils.utils.sync_recipe_version:main"
 pdf2myst = "gen_utils.utils.pdf2myst:main"
 ports_in_use = "gen_utils.utils.ports_in_use:main"
+anaconda_packages = "gen_utils.utils.anaconda_packages:main"
 
 [tool.hatch.version]
 source = "vcs"
@@ -76,9 +77,14 @@ sphinx = ">=7.4.7,<8"
 sphinx-rtd-theme = ">=3.1.0,<4"
 myst-parser = ">=3.0.1,<4"
 sphinx-click = ">=6,<7"
+meson = ">=1.13.1,<2"
+ninja = ">=1.13.2,<2"
 
 [tool.pixi.tasks]
-build-conda = "rm -rf output && rattler-build build --recipe recipe/recipe.yaml --output-dir output"
+# see meson.build
+configure = "meson setup builddir"
+test = { cmd = "meson test -C builddir --print-errorlogs", depends-on = ["configure"] }
+build-conda = { cmd = "meson compile -C builddir conda", depends-on = ["test"] }
 
 [tool.pixi.pypi-dependencies]
 gen_utils = { path = ".", editable = true }

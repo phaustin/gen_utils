@@ -2,7 +2,7 @@
 # builds one noarch package that installs on linux, osx and win
 context:
   name: gen_utils
-  version: "0.3.2"        # set from the git v* tag: sync_recipe_version
+  version: "0.4"        # set from the git v* tag: sync_recipe_version
   python_min: "3.10"
 
 package:
@@ -31,6 +31,7 @@ build:
       - sync_recipe_version = gen_utils.utils.sync_recipe_version:main
       - pdf2myst = gen_utils.utils.pdf2myst:main
       - ports_in_use = gen_utils.utils.ports_in_use:main
+      - anaconda_packages = gen_utils.utils.anaconda_packages:main
 
 requirements:
   host:
@@ -60,6 +61,7 @@ tests:
         - gen_utils.utils.sync_recipe_version
         - gen_utils.utils.pdf2myst
         - gen_utils.utils.ports_in_use
+        - gen_utils.utils.anaconda_packages
       pip_check: true
       python_version: ${{ python_min }}.*
   - script:
@@ -70,6 +72,7 @@ tests:
       - sync_recipe_version --help
       - pdf2myst --help
       - ports_in_use --help
+      - anaconda_packages --help
   - files:
       source:
         - tests/

@@ -1,11 +1,13 @@
-name: test and build conda package
+# Cross-platform check of the local build (see meson.build). Manual only:
+#   gh workflow run conda-build.yml --ref BRANCH
+# or the "Run workflow" button on the GitHub Actions page.
+name: cross-platform check
 
 on:
-  push:
-    branches: [main]
-    tags: ["v*"]
-  pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -27,11 +29,5 @@ jobs:
           cache: true
           locked: true     # fail if pixi.lock is out of date with pyproject.toml
 
-      - name: run tests
-        run: pixi run pytest
-
-      - name: build and test conda package
+      - name: run the tests, then build and test the conda package
         run: pixi run build-conda
-
-
-

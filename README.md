@@ -13,6 +13,7 @@ converting PDF pages to MyST markdown, and listing network ports in use.
 | `sync_recipe_version` | Set the version in `recipe/recipe.yaml` from a git `v*` tag |
 | `pdf2myst`      | Convert PDF pages to MyST markdown                                 |
 | `ports_in_use`  | List network ports in use and the program using each one           |
+| `anaconda_packages` | List all the packages an anaconda.org account owns |
 
 Every command prints its full help with `-h` or `--help`.
 
@@ -22,7 +23,7 @@ Install the commands globally with [pixi](https://pixi.sh), from the
 anaconda.org channel that tagged releases are uploaded to:
 
 ```bash
-pixi global install -c phaustin -c conda-forge gen_utils
+pixi global install -c eoas_ubc -c conda-forge gen_utils
 ```
 
 Or from a local build of this repository:
@@ -223,12 +224,47 @@ Without admin rights you may only see your own processes (on macOS, other
 users' sockets are hidden). Run it with `sudo`, or from an administrator
 prompt on Windows, to see everything.
 
+### anaconda_packages
+
+```
+anaconda_packages [OWNER]
+```
+
+Lists the name, latest version, access, type, platforms and summary of every
+anaconda.org package owned by `OWNER` (default: `eoas_ubc`).
+
+```bash
+anaconda_packages            # everything owned by eoas_ubc
+anaconda_packages phaustin   # another account's packages
+```
+
+This runs `ana org show` (or `anaconda org show`), so one of those programs
+must be on your `PATH`. It uses the account you are already logged in to;
+private packages are listed only if that account can see them.
+
 ## Development
 
 ```bash
 pixi run pytest          # run the tests
 pixi run -e pdf pytest   # also run the pdf2myst conversion test
-pixi run build-conda     # build and test the conda package into output/
+pixi run build-conda     # run the tests, then build and test the conda package into output/
+```
+
+`build-conda` is driven by [Meson](https://mesonbuild.com) (see `meson.build`)
+and only builds and tests on the machine you run it on. To run the same build
+on Linux, macOS and Windows, push your branch and start the GitHub Actions
+workflow by hand; it never runs on its own:
+
+```bash
+gh workflow run conda-build.yml --ref BRANCH
+```
+
+To run the steps separately, from inside `pixi shell`:
+
+```bash
+meson setup builddir              # once
+meson test -C builddir            # pytest
+meson compile -C builddir conda   # the conda package, into a fresh output/
 ```
 
 The `pdf` environment adds pymupdf4llm, which pip installs from PyPI. It uses
