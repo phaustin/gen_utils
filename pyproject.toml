@@ -84,7 +84,10 @@ ninja = ">=1.13.2,<2"
 # see meson.build
 configure = "meson setup builddir"
 test = { cmd = "meson test -C builddir --print-errorlogs", depends-on = ["configure"] }
+# stops unless HEAD has the v* tag matching the recipe version
 build-conda = { cmd = "meson compile -C builddir conda", depends-on = ["test"] }
+# the same build without that check
+build-conda-dev = { cmd = "meson compile -C builddir conda", depends-on = ["test"], env = { BUILD_UNTAGGED = "1" } }
 
 [tool.pixi.pypi-dependencies]
 gen_utils = { path = ".", editable = true }

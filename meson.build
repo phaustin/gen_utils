@@ -3,6 +3,7 @@
 # rattler-build, using the tools in the pixi environment.
 #
 #   pixi run build-conda                 # tests, then the conda package
+#   pixi run build-conda-dev             # same, on a commit without a tag
 #
 # or, inside "pixi shell":
 #   meson setup builddir                 # once

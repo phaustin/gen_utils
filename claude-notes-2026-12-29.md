@@ -1,12 +1,95 @@
-# gen_utils session notes — 2026-11-22
+# gen_utils session notes — updated 2026-12-29
 
-Notes from a Claude Code session on the `gen_utils` repo. It covers the
-test layout, packaging fixes, the conda recipe, GitHub Actions CI,
-uploading to anaconda.org and keeping the API key safe.
+Notes from Claude Code sessions on the `gen_utils` repo, newest first:
+
+- **2026-12-29:** the `anaconda_packages` command, building through meson, a
+  manual cross-platform check, and version 0.4.
+- **2026-11-22:** the test layout, packaging fixes, the conda recipe, GitHub
+  Actions CI, uploading to anaconda.org and keeping the API key safe.
 
 ---
 
-## Current state and outstanding items
+# Session of 2026-12-29
+
+Committed to `main` as `8254c5c` and tagged `v0.4`.
+
+**To do:**
+
+1. Confirm the `v0.4` tag on GitHub is on `8254c5c`. It was on the older
+   commit `d2e7d5e` before being moved:
+   `git ls-remote --tags origin v0.4`.
+2. Run the cross-platform check. The meson build has only been tested on
+   macOS: `gh workflow run conda-build.yml --ref main`.
+3. Run `anaconda_packages` against anaconda.org. Its tests use sample output
+   written from the anaconda-client 1.17 source, not a real listing.
+4. Check the install line in `README.md`: it uses `-c phaustin`, but uploads
+   have gone to `eoas_ubc`.
+
+## New command: `anaconda_packages`
+
+`anaconda_packages [OWNER]` prints a table of the name, latest version,
+access, type, platforms and summary of every anaconda.org package owned by
+`OWNER` (default `eoas_ubc`).
+
+- It runs `ana org show OWNER`, or `anaconda org show OWNER` if `ana` isn't on
+  the `PATH`, so it uses the existing login and never handles the token.
+- Private packages are listed only if the logged-in account can see them.
+- It parses the text those programs print. If it can't find a package list
+  it stops with an error and shows the raw output.
+- A new command has to be added in several places: `[project.scripts]`, the
+  recipe (entry points, imports and `--help` tests), `README.md`,
+  `commands.md` and `full_listing.md`.
+
+## Building through meson
+
+`pixi run build-conda` now runs pytest and then builds and tests the conda
+package, both through `meson.build`. Nothing is compiled: meson only drives
+pytest and rattler-build.
+
+| pixi task     | What it runs                                           |
+|---------------|--------------------------------------------------------|
+| `configure`   | `meson setup builddir`                                 |
+| `test`        | `configure`, then `meson test -C builddir`             |
+| `build-conda` | `test`, then `meson compile -C builddir conda`         |
+
+- `recipe/build_conda.py` deletes the old `output/` and calls rattler-build.
+- `meson` and `ninja` were added to the pixi dependencies, and `builddir/`
+  to `.gitignore`.
+- meson reads a mistyped command as arguments to `setup`, so
+  `meson tsst -C builddir` fails with "unrecognized arguments: -C".
+
+## GitHub Actions is now manual only
+
+`.github/workflows/conda-build.yml` runs `pixi run build-conda` on Linux,
+macOS and Windows, but only when started by hand. Pushes, pull requests and
+tags no longer trigger it. It fails if `pixi.lock` is out of date.
+
+## Releasing a new version
+
+The version in the package filename comes from `recipe/recipe.yaml`, not
+from the git tag. Sync the recipe before you commit and tag:
+
+```bash
+pixi run sync_recipe_version --tag v0.5
+git commit -am "Set recipe version to 0.5"
+git tag v0.5              # only after the commit has succeeded
+pixi run build-conda      # output/noarch/gen_utils-0.5-<hash>_0.conda
+git push origin main v0.5
+```
+
+If a pre-commit hook (ruff, pyright) stops the commit, a tag made at that
+point lands on the previous commit. Check with `git log --oneline --decorate -3`.
+
+---
+
+# Session of 2026-11-22
+
+Kept as a record. The automatic CI and upload job described in sections 5
+and 8 are no longer in the workflow; see the 2026-12-29 session above.
+
+---
+
+## State and outstanding items on 2026-11-22
 
 **Branch `conda-recipe-ci`** (pushed to GitHub, PR not yet opened):
 

@@ -248,9 +248,15 @@ private packages are listed only if that account can see them.
 pixi run pytest          # run the tests
 pixi run -e pdf pytest   # also run the pdf2myst conversion test
 pixi run build-conda     # run the tests, then build and test the conda package into output/
+pixi run build-conda-dev # the same, for a commit without a release tag
 ```
 
-`build-conda` is driven by [Meson](https://mesonbuild.com) (see `meson.build`)
+`build-conda` stops unless the current commit has the `v*` tag that matches the
+version in `recipe/recipe.yaml`, so a package can't be built with an old version
+number. For a test build of any other commit, use `build-conda-dev`. That
+package still carries the recipe's version, so don't upload it.
+
+The build is driven by [Meson](https://mesonbuild.com) (see `meson.build`)
 and only builds and tests on the machine you run it on. To run the same build
 on Linux, macOS and Windows, push your branch and start the GitHub Actions
 workflow by hand; it never runs on its own:
@@ -264,7 +270,7 @@ To run the steps separately, from inside `pixi shell`:
 ```bash
 meson setup builddir              # once
 meson test -C builddir            # pytest
-meson compile -C builddir conda   # the conda package, into a fresh output/
+meson compile -C builddir conda   # the conda package; set BUILD_UNTAGGED=1 to skip the tag check
 ```
 
 The `pdf` environment adds pymupdf4llm, which pip installs from PyPI. It uses
